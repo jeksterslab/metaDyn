@@ -83,10 +83,14 @@ MetaVARMx(
 \item{object}{Output of the \code{\link[fitVARMxID:FitVARMxID]{fitVARMxID::FitVARMxID()}} function.}
 
 \item{x}{An optional list.
-Each element of the list is a numeric vector of covariates.}
+Each element of the list is a numeric vector of covariates.
+Either named by ID (the IDs in \code{object}),
+or unnamed with one element per ID in \code{object}, in the same order.
+Only the IDs used in Stage 2 are kept.}
 
 \item{z}{An optional list.
-Each element of the list is a numeric vector of distal outcomes.}
+Each element of the list is a numeric vector of distal outcomes.
+Named or ordered as \code{x}.}
 
 \item{drop}{Optional vector of unique IDs to drop.}
 
@@ -120,7 +124,7 @@ If \code{tau_sqr_diag = FALSE},
 
 \item{tau_sqr_d_free}{Logical vector
 indicating free/fixed status of the elements of \code{tau_sqr_d}.
-If \code{NULL}, all element of \code{tau_sqr_d} are free.}
+If \code{NULL}, all elements of \code{tau_sqr_d} are free.}
 
 \item{tau_sqr_d_values}{Numeric vector
 with starting values for \code{tau_sqr_d}.
@@ -166,7 +170,7 @@ Optional vector of upper bound values for \code{mu_x}.}
 
 \item{sigma_x_d_free}{Logical vector
 indicating free/fixed status of the elements of \code{sigma_x_d}.
-If \code{NULL}, all element of \code{sigma_x_d} are free.}
+If \code{NULL}, all elements of \code{sigma_x_d} are free.}
 
 \item{sigma_x_d_values}{Numeric vector
 with starting values for \code{sigma_x_d}.
@@ -182,8 +186,7 @@ If \code{NULL}, no upper bounds are set.}
 
 \item{sigma_x_l_free}{Logical matrix
 indicating which strictly-lower-triangular elements
-of \code{sigma_x_l} are free.
-Ignored if \code{sigma_x_diag = TRUE}.}
+of \code{sigma_x_l} are free.}
 
 \item{sigma_x_l_values}{Numeric matrix
 of starting values for the strictly-lower-triangular elements
@@ -254,7 +257,7 @@ If \code{psi_diag = FALSE},
 
 \item{psi_d_free}{Logical vector
 indicating free/fixed status of the elements of \code{psi_d}.
-If \code{NULL}, all element of \code{psi_d} are free.}
+If \code{NULL}, all elements of \code{psi_d} are free.}
 
 \item{psi_d_values}{Numeric vector
 with starting values for \code{psi_d}.
@@ -288,8 +291,12 @@ If \code{NULL}, no upper bounds are set.}
 
 \item{check_estimates}{Logical.
 Check elements of \code{v} for positive definiteness.
+An element fails the test
+if its smallest eigenvalue is at most \code{1e-8} times
+its largest absolute eigenvalue.
 If the test fails, the function generates a near positive definite matrix
-to replace the original using \code{\link[Matrix:nearPD]{Matrix::nearPD()}}.}
+to replace the original using \code{\link[Matrix:nearPD]{Matrix::nearPD()}}.
+The elements replaced are reported in \code{v_adjusted}.}
 
 \item{effects}{Logical.
 If \code{effects = TRUE},
@@ -340,10 +347,11 @@ If \code{TRUE},
 calculate robust (sandwich) sampling variance-covariance matrix
 in stage 2.}
 
-\item{alpha}{NUmeric.
+\item{alpha}{Numeric.
 Alpha for test of significance and confidence intervals.}
 
-\item{seed}{Random seed for reproducibility.}
+\item{seed}{Random seed for reproducibility.
+The random number state of the session is restored on exit.}
 
 \item{tries_explore}{Integer.
 Number of extra tries for the wide exploration phase.}
@@ -371,6 +379,35 @@ a list with the following elements:
 \item{output}{A fitted OpenMx model.}
 \item{robust}{Output from \code{\link[OpenMx:imxRobustSE]{OpenMx::imxRobustSE()}}
 with argument \code{details = TRUE} if \code{robust = TRUE}.}
+\item{converged}{Logical.
+\code{TRUE} if the final fit has an acceptable status code,
+a small gradient, a positive definite Hessian,
+and no parameter at a bound
+(other than the lower bound of the heterogeneity variances).
+See also \code{\link[fitVARMxID:converged]{fitVARMxID::converged()}}.}
+\item{v_adjusted}{Logical vector.
+\code{TRUE} for each element of \code{v}
+replaced with \code{\link[Matrix:nearPD]{Matrix::nearPD()}}
+(see \code{check_estimates}).}
+\item{parameters}{List.
+\code{k} (free parameters), \code{n} (units),
+\code{d} (observed values per unit),
+\code{estimable} (logical), and \code{reasons}.
+\code{estimable} is \code{FALSE}, with a warning,
+when \code{k > n * d},
+or when a random-effects model has \code{n <= p + m}
+(\code{p} elements of \code{y_i}, \code{m} covariates).}
+\item{tau_sqr_boundary}{List or \code{NULL}
+(fixed-effect models).
+\code{eigen_min} (the smallest eigenvalue of the estimated \code{tau_sqr}),
+\code{near_singular} (\code{eigen_min < 1e-8}),
+and \code{near_zero} (variances at most \code{1e-6}).
+Wald intervals are not valid tests of a zero variance.}
+\item{admissible}{Logical.
+\code{TRUE} when every parameter estimate,
+and every estimate, standard error, and limit
+of the Wald intervals, is finite.
+It does not depend on \code{converged}.}
 }
 }
 \description{

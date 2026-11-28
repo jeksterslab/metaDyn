@@ -6,7 +6,7 @@
                                      znames) {
   stochastic_x <- (
     !fixed_x &&
-      !is.null(xnames)
+      !is.null(x = xnames)
   )
   if (random) {
     etaeta <- "tau_sqr"

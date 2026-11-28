@@ -3,13 +3,18 @@
                       nrep,
                       seed,
                       ncores) {
-  if (!is.null(seed)) {
-    set.seed(seed)
+  if (!is.null(x = seed)) {
+    old_seed <- .SeedSave()
+    on.exit(
+      expr = .SeedRestore(seed = old_seed),
+      add = TRUE
+    )
+    set.seed(seed = seed)
   }
   model <- object$output
   mat_names <- c(
-    names(model$algebras),
-    names(model$matrices)
+    names(x = model$algebras),
+    names(x = model$matrices)
   )
   .EvalByNameVec <- function(name,
                              model) {
@@ -19,30 +24,34 @@
       compute = TRUE
     )
     out_vec <- c(out)
-    if (grepl(pattern = "^ie_", x = name) && length(out_vec) == 1L) {
+    if (grepl(pattern = "^ie_", x = name) && length(x = out_vec) == 1L) {
       out_names <- name
     } else {
-      out_names <- rownames(out)
-      if (is.null(out_names) || length(out_names) != length(out_vec)) {
-        out_names <- names(out_vec)
+      out_names <- rownames(x = out)
+      if (is.null(
+        x = out_names
+      ) || length(x = out_names) != length(x = out_vec)) {
+        out_names <- names(x = out_vec)
       }
-      if (is.null(out_names) || anyNA(out_names) || any(!nzchar(out_names))) {
+      if (is.null(
+        x = out_names
+      ) || anyNA(x = out_names) || any(!nzchar(x = out_names))) {
         out_names <- paste0(
           name,
           "[",
-          seq_along(out_vec),
+          seq_along(along.with = out_vec),
           "]"
         )
       }
     }
-    names(out_vec) <- out_names
+    names(x = out_vec) <- out_names
     out_vec
   }
   .Rmvn <- function(n,
                     mu,
                     sigma) {
     sigma <- 0.5 * (
-      sigma + t(sigma)
+      sigma + t(x = sigma)
     )
     eig <- eigen(
       x = sigma,
@@ -54,24 +63,24 @@
       no = eig$values
     )
     root <- eig$vectors %*% diag(
-      x = sqrt(eig$values),
-      nrow = length(eig$values),
-      ncol = length(eig$values)
+      x = sqrt(x = eig$values),
+      nrow = length(x = eig$values),
+      ncol = length(x = eig$values)
     )
     z <- matrix(
       data = stats::rnorm(
-        n = n * length(mu)
+        n = n * length(x = mu)
       ),
       nrow = n,
-      ncol = length(mu)
+      ncol = length(x = mu)
     )
     out <- sweep(
-      x = z %*% t(root),
+      x = z %*% t(x = root),
       MARGIN = 2,
       STATS = mu,
       FUN = "+"
     )
-    colnames(out) <- names(mu)
+    colnames(x = out) <- names(x = mu)
     out
   }
   .CIMC <- function(est,
@@ -82,7 +91,7 @@
       alpha = alpha
     )
     r <- colSums(
-      !is.na(draws)
+      x = !is.na(x = draws)
     )
     se <- apply(
       X = draws,
@@ -98,10 +107,10 @@
       X = draws,
       MARGIN = 2,
       FUN = function(x) {
-        if (all(is.na(x))) {
+        if (all(is.na(x = x))) {
           rep(
             x = NA_real_,
-            times = length(probs)
+            times = length(x = probs)
           )
         } else {
           stats::quantile(
@@ -113,14 +122,14 @@
         }
       }
     )
-    ci <- t(ci)
+    ci <- t(x = ci)
     out <- cbind(
       est = est,
       se = se,
       R = r,
       ci
     )
-    colnames(out) <- c(
+    colnames(x = out) <- c(
       "est",
       "se",
       "R",
@@ -129,7 +138,7 @@
         "%"
       )
     )
-    rownames(out) <- names(est)
+    rownames(x = out) <- names(x = est)
     out
   }
 
@@ -161,7 +170,7 @@
   target_names <- target_names[
     target_names %in% mat_names
   ]
-  if (length(target_names) == 0L) {
+  if (length(x = target_names) == 0L) {
     stop(
       paste(
         "No Monte Carlo confidence interval targets were found.",
@@ -176,27 +185,29 @@
     FUN = .EvalByNameVec,
     model = model
   )
-  names(est_list) <- target_names
+  names(x = est_list) <- target_names
   pars <- stats::coef(
     object = model
   )
   vcov_pars <- stats::vcov(
     object = model
   )
-  if (is.null(names(pars)) || any(!nzchar(names(pars)))) {
+  if (is.null(x = names(x = pars)) || any(!nzchar(x = names(x = pars)))) {
     stop(
       "Free parameters must have names for Monte Carlo confidence intervals.",
       call. = FALSE
     )
   }
-  if (is.null(rownames(vcov_pars)) || is.null(colnames(vcov_pars))) {
-    rownames(vcov_pars) <- colnames(vcov_pars) <- names(pars)
+  if (is.null(
+    x = rownames(x = vcov_pars)
+  ) || is.null(x = colnames(x = vcov_pars))) {
+    rownames(x = vcov_pars) <- colnames(x = vcov_pars) <- names(x = pars)
   }
   missing_pars <- setdiff(
-    x = names(pars),
-    y = rownames(vcov_pars)
+    x = names(x = pars),
+    y = rownames(x = vcov_pars)
   )
-  if (length(missing_pars) > 0L) {
+  if (length(x = missing_pars) > 0L) {
     stop(
       paste(
         "The parameter covariance matrix is missing the following parameters:",
@@ -209,19 +220,36 @@
     )
   }
   vcov_pars <- vcov_pars[
-    names(pars),
-    names(pars),
+    names(x = pars),
+    names(x = pars),
     drop = FALSE
   ]
-  if (any(!is.finite(vcov_pars))) {
+  if (any(!is.finite(x = vcov_pars))) {
     stop(
       "The parameter covariance matrix contains non-finite values.",
       call. = FALSE
     )
   }
   vcov_pars <- 0.5 * (
-    vcov_pars + t(vcov_pars)
+    vcov_pars + t(x = vcov_pars)
   )
+  eigen_values <- eigen(
+    x = vcov_pars,
+    symmetric = TRUE,
+    only.values = TRUE
+  )$values
+  if (min(eigen_values) < -1e-8 * max(abs(x = eigen_values))) {
+    warning(
+      paste0(
+        "The parameter covariance matrix is not positive semidefinite ",
+        "(smallest eigenvalue ",
+        format(x = min(eigen_values), digits = 3),
+        "); its negative eigenvalues are set to zero ",
+        "for the Monte Carlo draws."
+      ),
+      call. = FALSE
+    )
+  }
   par_draws <- .Rmvn(
     n = nrep,
     mu = pars,
@@ -233,18 +261,18 @@
       out <- matrix(
         data = NA_real_,
         nrow = nrep,
-        ncol = length(x)
+        ncol = length(x = x)
       )
-      colnames(out) <- names(x)
+      colnames(x = out) <- names(x = x)
       out
     }
   )
-  names(draws_list) <- target_names
-  if (is.null(ncores)) {
+  names(x = draws_list) <- target_names
+  if (is.null(x = ncores)) {
     ncores <- 1L
   } else {
-    ncores <- as.integer(ncores)
-    if (is.na(ncores) || ncores < 1L) {
+    ncores <- as.integer(x = ncores)
+    if (is.na(x = ncores) || ncores < 1L) {
       ncores <- 1L
     }
     ncores <- min(
@@ -259,7 +287,7 @@
       key = "Number of Threads"
     )
     on.exit(
-      OpenMx::mxOption(
+      expr = OpenMx::mxOption(
         key = "Number of Threads",
         value = threads
       ),
@@ -281,86 +309,154 @@
   } else {
     fork <- FALSE
   }
-  .OneDraw <- function(i) {
-    values_i <- as.numeric(
-      par_draws[i, ]
-    )
-    names(values_i) <- names(pars)
-
-    model_i <- tryCatch(
-      expr = OpenMx::omxSetParameters(
-        model = model,
-        labels = names(values_i),
-        values = values_i
-      ),
+  # targets compiled once and evaluated in R;
+  # kept only if they reproduce mxEvalByName() at the estimates
+  target_fun <- .MCTargetFunction(
+    model = model,
+    targets = target_names,
+    pars = names(x = pars)
+  )
+  mc_reason <- attr(x = target_fun, which = "reason")
+  if (!is.function(x = target_fun)) {
+    target_fun <- NULL
+  } else {
+    at_est <- tryCatch(
+      expr = target_fun(as.numeric(x = pars)),
       error = function(e) {
         NULL
       }
     )
-    if (is.null(model_i)) {
-      return(
-        list(
-          ok = FALSE,
-          values = NULL
-        )
+    same <- !is.null(x = at_est) && all(
+      vapply(
+        X = target_names,
+        FUN = function(name) {
+          identical(
+            x = unname(obj = at_est[[name]]),
+            y = unname(obj = est_list[[name]])
+          )
+        },
+        FUN.VALUE = logical(length = 1)
       )
+    )
+    if (!same) {
+      target_fun <- NULL
+      mc_reason <- "the compiled targets differ from mxEvalByName()"
     }
-    values <- lapply(
-      X = target_names,
-      FUN = function(name) {
-        tryCatch(
-          expr = .EvalByNameVec(
-            name = name,
-            model = model_i
-          ),
-          error = function(e) {
-            rep(
-              x = NA_real_,
-              times = length(est_list[[name]])
+  }
+  if (is.null(x = target_fun)) {
+    message(
+      paste0(
+        "Monte Carlo targets are evaluated with mxEvalByName() ",
+        "(slower): ",
+        mc_reason,
+        "."
+      )
+    )
+  }
+  .OneDraw <- function(i) {
+    values_i <- as.numeric(
+      x = par_draws[i, ]
+    )
+    names(x = values_i) <- names(x = pars)
+    fast <- NULL
+    if (!is.null(x = target_fun)) {
+      fast <- tryCatch(
+        expr = target_fun(values_i),
+        error = function(e) {
+          NULL
+        }
+      )
+      # a failed draw falls back to mxEvalByName(), target by target
+    }
+    if (!is.null(x = fast)) {
+      for (name in target_names) {
+        names(x = fast[[name]]) <- names(x = est_list[[name]])
+      }
+      out <- list(
+        ok = TRUE,
+        values = fast,
+        errors = NULL
+      )
+    } else {
+      model_i <- tryCatch(
+        expr = OpenMx::omxSetParameters(
+          model = model,
+          labels = names(x = values_i),
+          values = values_i
+        ),
+        error = function(e) {
+          NULL
+        }
+      )
+      if (is.null(x = model_i)) {
+        out <- list(
+          ok = FALSE,
+          values = NULL,
+          errors = NULL
+        )
+      } else {
+        errors <- list()
+        values <- lapply(
+          X = target_names,
+          FUN = function(name) {
+            tryCatch(
+              expr = .EvalByNameVec(
+                name = name,
+                model = model_i
+              ),
+              error = function(e) {
+                errors[[name]] <<- conditionMessage(c = e)
+                rep(
+                  x = NA_real_,
+                  times = length(x = est_list[[name]])
+                )
+              }
             )
           }
         )
+        names(x = values) <- target_names
+        out <- list(
+          ok = TRUE,
+          values = values,
+          errors = errors
+        )
       }
-    )
-    names(values) <- target_names
-    list(
-      ok = TRUE,
-      values = values
-    )
+    }
+    out
   }
   if (ncores > 1L) {
     # nocov start
     if (fork) {
       draw_results <- parallel::mclapply(
-        X = seq_len(nrep),
+        X = seq_len(length.out = nrep),
         FUN = .OneDraw,
         mc.cores = ncores
       )
     } else {
-      cl <- parallel::makeCluster(ncores)
+      cl <- parallel::makeCluster(spec = ncores)
       on.exit(
-        parallel::stopCluster(cl = cl),
+        expr = parallel::stopCluster(cl = cl),
         add = TRUE
       )
       draw_results <- parallel::parLapply(
         cl = cl,
-        X = seq_len(nrep),
+        X = seq_len(length.out = nrep),
         fun = .OneDraw
       )
     }
     # nocov end
   } else {
     draw_results <- lapply(
-      X = seq_len(nrep),
+      X = seq_len(length.out = nrep),
       FUN = .OneDraw
     )
   }
   ok <- vapply(
     X = draw_results,
     FUN = function(x) {
-      isTRUE(x$ok)
+      isTRUE(x = x$ok)
     },
-    FUN.VALUE = logical(1)
+    FUN.VALUE = logical(length = 1)
   )
   if (!any(ok)) {
     stop(
@@ -368,10 +464,10 @@
       call. = FALSE
     )
   }
-  for (j in seq_along(target_names)) {
+  for (j in seq_along(along.with = target_names)) {
     target_name <- target_names[j]
 
-    for (i in seq_len(nrep)) {
+    for (i in seq_len(length.out = nrep)) {
       if (ok[i]) {
         draws_list[[j]][i, ] <- draw_results[[i]]$values[[target_name]]
       }
@@ -485,7 +581,7 @@
       alpha = alpha
     )
   }
-  if (length(ie_xyz) > 0L) {
+  if (length(x = ie_xyz) > 0L) {
     out$ie_xyz <- do.call(
       what = "rbind",
       args = lapply(
@@ -506,7 +602,7 @@
       FUN = is.null
     )
   ]
-  if (length(out) == 0L) {
+  if (length(x = out) == 0L) {
     stop(
       "No Monte Carlo confidence interval results were generated.",
       call. = FALSE
@@ -516,6 +612,51 @@
     what = "rbind",
     args = out
   )
-  storage.mode(out) <- "numeric"
+  storage.mode(x = out) <- "numeric"
+  # diagnostics: the numbers above do not depend on them
+  failed <- vapply(
+    X = draws_list,
+    FUN = function(x) {
+      sum(apply(X = is.na(x = x), MARGIN = 1, FUN = any))
+    },
+    FUN.VALUE = integer(length = 1)
+  )
+  first_error <- vapply(
+    X = target_names,
+    FUN = function(name) {
+      msgs <- unlist(
+        x = lapply(
+          X = which(x = ok),
+          FUN = function(i) {
+            draw_results[[i]]$errors[[name]]
+          }
+        )
+      )
+      if (length(x = msgs) > 0L) {
+        msgs[1]
+      } else {
+        NA_character_
+      }
+    },
+    FUN.VALUE = character(length = 1)
+  )
+  attr(x = out, which = "mc") <- list(
+    method = if (is.null(x = target_fun)) {
+      "mxEvalByName"
+    } else {
+      "compiled"
+    },
+    reason = if (is.null(x = target_fun)) {
+      mc_reason
+    } else {
+      NA_character_
+    },
+    draws = nrep,
+    failed_draws = sum(!ok),
+    eigen_negative = sum(eigen_values < 0),
+    eigen_min = min(eigen_values),
+    failed = failed,
+    first_error = first_error
+  )
   out
 }

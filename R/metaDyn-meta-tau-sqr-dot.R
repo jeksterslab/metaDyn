@@ -8,13 +8,13 @@
                         tau_sqr_l_values,
                         tau_sqr_l_lbound,
                         tau_sqr_l_ubound) {
-  if (is.null(tau_sqr_d_lbound)) {
+  if (is.null(x = tau_sqr_d_lbound)) {
     tau_sqr_d_lbound <- -30
   }
-  if (is.null(tau_sqr_d_ubound)) {
+  if (is.null(x = tau_sqr_d_ubound)) {
     tau_sqr_d_ubound <- 650
   }
-  idx <- seq_len(p)
+  idx <- seq_len(length.out = p)
   if (tau_sqr_diag) {
     out <- .MetaTauSqrDiag(
       p = p,

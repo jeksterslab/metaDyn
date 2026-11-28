@@ -16,7 +16,7 @@
     name,
     "_l"
   )
-  idx <- seq_len(m)
+  idx <- seq_len(length.out = m)
   .MxHelperSigmaFromLDLMxMatrix(
     p = m,
     name = name,

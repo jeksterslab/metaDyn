@@ -1,8 +1,8 @@
 .CIWaldMeta <- function(object,
                         alpha) {
   mat_names <- c(
-    names(object$output$algebras),
-    names(object$output$matrices)
+    names(x = object$output$algebras),
+    names(x = object$output$matrices)
   )
   if ("alpha_vec" %in% mat_names) {
     alpha_vec <- OpenMx::mxEvalByName(
@@ -10,9 +10,9 @@
       model = object$output,
       compute = TRUE
     )
-    names_alpha_vec <- rownames(alpha_vec)
+    names_alpha_vec <- rownames(x = alpha_vec)
     alpha_vec <- c(alpha_vec)
-    names(alpha_vec) <- names_alpha_vec
+    names(x = alpha_vec) <- names_alpha_vec
     se_alpha_vec <- c(
       OpenMx::mxSE(
         x = "alpha_vec",
@@ -37,9 +37,9 @@
       model = object$output,
       compute = TRUE
     )
-    names_gamma_vec <- rownames(gamma_vec)
+    names_gamma_vec <- rownames(x = gamma_vec)
     gamma_vec <- c(gamma_vec)
-    names(gamma_vec) <- names_gamma_vec
+    names(x = gamma_vec) <- names_gamma_vec
     se_gamma_vec <- c(
       OpenMx::mxSE(
         x = "gamma_vec",
@@ -64,9 +64,9 @@
       model = object$output,
       compute = TRUE
     )
-    names_mu_x_vec <- rownames(mu_x_vec)
+    names_mu_x_vec <- rownames(x = mu_x_vec)
     mu_x_vec <- c(mu_x_vec)
-    names(mu_x_vec) <- names_mu_x_vec
+    names(x = mu_x_vec) <- names_mu_x_vec
     se_mu_x_vec <- c(
       OpenMx::mxSE(
         x = "mu_x_vec",
@@ -91,9 +91,9 @@
       model = object$output,
       compute = TRUE
     )
-    names_beta_vec <- rownames(beta_vec)
+    names_beta_vec <- rownames(x = beta_vec)
     beta_vec <- c(beta_vec)
-    names(beta_vec) <- names_beta_vec
+    names(x = beta_vec) <- names_beta_vec
     se_beta_vec <- c(
       OpenMx::mxSE(
         x = "beta_vec",
@@ -118,9 +118,9 @@
       model = object$output,
       compute = TRUE
     )
-    names_kappa_vec <- rownames(kappa_vec)
+    names_kappa_vec <- rownames(x = kappa_vec)
     kappa_vec <- c(kappa_vec)
-    names(kappa_vec) <- names_kappa_vec
+    names(x = kappa_vec) <- names_kappa_vec
     se_kappa_vec <- c(
       OpenMx::mxSE(
         x = "kappa_vec",
@@ -145,9 +145,9 @@
       model = object$output,
       compute = TRUE
     )
-    names_phi_vec <- rownames(phi_vec)
+    names_phi_vec <- rownames(x = phi_vec)
     phi_vec <- c(phi_vec)
-    names(phi_vec) <- names_phi_vec
+    names(x = phi_vec) <- names_phi_vec
     se_phi_vec <- c(
       OpenMx::mxSE(
         x = "phi_vec",
@@ -172,9 +172,9 @@
       model = object$output,
       compute = TRUE
     )
-    names_omega_vec <- rownames(omega_vec)
+    names_omega_vec <- rownames(x = omega_vec)
     omega_vec <- c(omega_vec)
-    names(omega_vec) <- names_omega_vec
+    names(x = omega_vec) <- names_omega_vec
     se_omega_vec <- c(
       OpenMx::mxSE(
         x = "omega_vec",
@@ -199,9 +199,9 @@
       model = object$output,
       compute = TRUE
     )
-    names_psi_vec <- rownames(psi_vec)
+    names_psi_vec <- rownames(x = psi_vec)
     psi_vec <- c(psi_vec)
-    names(psi_vec) <- names_psi_vec
+    names(x = psi_vec) <- names_psi_vec
     se_psi_vec <- c(
       OpenMx::mxSE(
         x = "psi_vec",
@@ -226,9 +226,9 @@
       model = object$output,
       compute = TRUE
     )
-    names_sigma_x_vec <- rownames(sigma_x_vec)
+    names_sigma_x_vec <- rownames(x = sigma_x_vec)
     sigma_x_vec <- c(sigma_x_vec)
-    names(sigma_x_vec) <- names_sigma_x_vec
+    names(x = sigma_x_vec) <- names_sigma_x_vec
     se_sigma_x_vec <- c(
       OpenMx::mxSE(
         x = "sigma_x_vec",
@@ -253,9 +253,9 @@
       model = object$output,
       compute = TRUE
     )
-    names_tau_sqr_vec <- rownames(tau_sqr_vec)
+    names_tau_sqr_vec <- rownames(x = tau_sqr_vec)
     tau_sqr_vec <- c(tau_sqr_vec)
-    names(tau_sqr_vec) <- names_tau_sqr_vec
+    names(x = tau_sqr_vec) <- names_tau_sqr_vec
     se_tau_sqr_vec <- c(
       OpenMx::mxSE(
         x = "tau_sqr_vec",
@@ -280,9 +280,9 @@
       model = object$output,
       compute = TRUE
     )
-    names_i_sqr_vec <- rownames(i_sqr_vec)
+    names_i_sqr_vec <- rownames(x = i_sqr_vec)
     i_sqr_vec <- c(i_sqr_vec)
-    names(i_sqr_vec) <- names_i_sqr_vec
+    names(x = i_sqr_vec) <- names_i_sqr_vec
     se_i_sqr_vec <- c(
       OpenMx::mxSE(
         x = "i_sqr_vec",
@@ -307,9 +307,9 @@
       model = object$output,
       compute = TRUE
     )
-    names_direct_vec <- rownames(direct_vec)
+    names_direct_vec <- rownames(x = direct_vec)
     direct_vec <- c(direct_vec)
-    names(direct_vec) <- names_direct_vec
+    names(x = direct_vec) <- names_direct_vec
     se_direct_vec <- c(
       OpenMx::mxSE(
         x = "direct_vec",
@@ -334,9 +334,9 @@
       model = object$output,
       compute = TRUE
     )
-    names_indirect_vec <- rownames(indirect_vec)
+    names_indirect_vec <- rownames(x = indirect_vec)
     indirect_vec <- c(indirect_vec)
-    names(indirect_vec) <- names_indirect_vec
+    names(x = indirect_vec) <- names_indirect_vec
     se_indirect_vec <- c(
       OpenMx::mxSE(
         x = "indirect_vec",
@@ -361,9 +361,9 @@
       model = object$output,
       compute = TRUE
     )
-    names_total_vec <- rownames(total_vec)
+    names_total_vec <- rownames(x = total_vec)
     total_vec <- c(total_vec)
-    names(total_vec) <- names_total_vec
+    names(x = total_vec) <- names_total_vec
     se_total_vec <- c(
       OpenMx::mxSE(
         x = "total_vec",
@@ -383,11 +383,11 @@
     total_vec <- NULL
   }
   ie_xyz <- grep(
-    "^ie_x\\d+_y\\d+_z\\d+$",
-    mat_names,
+    pattern = "^ie_x\\d+_y\\d+_z\\d+$",
+    x = mat_names,
     value = TRUE
   )
-  if (length(ie_xyz) > 0) {
+  if (length(x = ie_xyz) > 0) {
     ie_xyz <- do.call(
       what = "rbind",
       args = lapply(
@@ -399,7 +399,7 @@
             compute = TRUE
           )
           ie_xyz_i <- c(ie_xyz_i)
-          names(ie_xyz_i) <- i
+          names(x = ie_xyz_i) <- i
           se_ie_xyz_i <- c(
             OpenMx::mxSE(
               x = i,

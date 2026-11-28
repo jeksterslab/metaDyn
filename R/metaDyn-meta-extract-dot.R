@@ -1,7 +1,7 @@
 .MetaExtract <- function(object) {
   mat_names <- c(
-    names(object$output$algebras),
-    names(object$output$matrices)
+    names(x = object$output$algebras),
+    names(x = object$output$matrices)
   )
   if ("alpha" %in% mat_names) {
     alpha <- OpenMx::mxEvalByName(
@@ -45,8 +45,8 @@
       model = object$output,
       compute = TRUE
     )
-    if (!is.null(mu_x)) {
-      colnames(sigma_x) <- rownames(sigma_x) <- rownames(mu_x)
+    if (!is.null(x = mu_x)) {
+      colnames(x = sigma_x) <- rownames(x = sigma_x) <- rownames(x = mu_x)
     }
   } else {
     sigma_x <- NULL
@@ -84,7 +84,7 @@
       model = object$output,
       compute = TRUE
     )
-    colnames(psi) <- rownames(psi) <- rownames(phi)
+    colnames(x = psi) <- rownames(x = psi) <- rownames(x = phi)
   } else {
     psi <- NULL
   }
@@ -94,7 +94,7 @@
       model = object$output,
       compute = TRUE
     )
-    colnames(tau_sqr) <- rownames(tau_sqr) <- rownames(alpha)
+    colnames(x = tau_sqr) <- rownames(x = tau_sqr) <- rownames(x = alpha)
   } else {
     tau_sqr <- NULL
   }
@@ -104,7 +104,7 @@
       model = object$output,
       compute = TRUE
     )
-    rownames(i_sqr) <- rownames(alpha)
+    rownames(x = i_sqr) <- rownames(x = alpha)
   } else {
     i_sqr <- NULL
   }

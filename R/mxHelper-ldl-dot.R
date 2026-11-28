@@ -1,20 +1,57 @@
+#' LDL Decomposition of a Covariance Matrix (Internal)
+#'
+#' Decomposes a symmetric positive definite matrix as
+#' \eqn{\boldsymbol{\Sigma} = \boldsymbol{L} \boldsymbol{D}
+#' \boldsymbol{L}^{\prime}},
+#' with \eqn{\boldsymbol{L}} unit lower triangular and \eqn{\boldsymbol{D}}
+#' diagonal, and returns the parts in the form that
+#' `.MxHelperSigmaFromLDLMxMatrix()` takes as starting values.
+#' A zero on the diagonal of `x` is replaced by `epsilon` first.
+#' No input checks: see [MxHelperLDL()].
+#'
+#' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @param x Numeric matrix.
+#'   Symmetric positive definite matrix
+#'   (\eqn{\boldsymbol{\Sigma}}).
+#' @param epsilon Positive number.
+#'   Value that replaces a zero on the diagonal of `x`.
+#'
+#' @return Returns a list with the elements
+#'   \describe{
+#'     \item{l}{Unit lower triangular matrix \eqn{\boldsymbol{L}}.}
+#'     \item{s_l}{Strictly lower triangular part of \eqn{\boldsymbol{L}}.}
+#'     \item{d}{Diagonal of \eqn{\boldsymbol{D}}.}
+#'     \item{uc_d}{Inverse softplus of `d`.}
+#'     \item{x}{The input, after the diagonal replacement.}
+#'     \item{epsilon}{The value of `epsilon`.}
+#'   }
+#'
+#' @examples
+#' .MxHelperLDL(
+#'   x = matrix(data = c(2, 0.5, 0.5, 1), nrow = 2)
+#' )
+#'
+#' @family Covariance Matrix Functions
+#' @keywords mxHelper internal
+#' @noRd
 .MxHelperLDL <- function(x,
                          epsilon = 1e-10) {
-  diag(x) <- ifelse(
-    test = diag(x) == 0,
+  diag(x = x) <- ifelse(
+    test = diag(x = x) == 0,
     yes = epsilon,
-    no = diag(x)
+    no = diag(x = x)
   )
-  k <- dim(x)[1]
-  l <- diag(k)
-  d <- numeric(k)
-  for (i in seq_len(k)) {
+  k <- dim(x = x)[1]
+  l <- diag(x = k)
+  d <- numeric(length = k)
+  for (i in seq_len(length.out = k)) {
     # compute d_mat[i]
     if (i == 1) {
       d[i] <- x[i, i]
     } else {
       s <- 0.0
-      for (p in seq_len(i - 1)) {
+      for (p in seq_len(length.out = i - 1)) {
         s <- s + l[i, p] * l[i, p] * d[p]
       }
       d[i] <- x[i, i] - s
@@ -23,7 +60,7 @@
       for (j in (i + 1):k) {
         s <- 0.0
         if (i > 1) {
-          for (p in seq_len(i - 1)) {
+          for (p in seq_len(length.out = i - 1)) {
             s <- s + l[j, p] * l[i, p] * d[p]
           }
         }
@@ -33,25 +70,10 @@
   }
   list(
     l = l,
-    s_l = l - diag(k),
+    s_l = l - diag(x = k),
     d = d,
-    uc_d = .MxHelperInvSoftplus(d),
+    uc_d = .MxHelperInvSoftplus(x = d),
     x = x,
     epsilon = epsilon
   )
-}
-
-.MxHelperInvLDL <- function(s_l,
-                            uc_d) {
-  iden <- d <- diag(dim(s_l)[1])
-  s_l[
-    upper.tri(
-      x = s_l,
-      diag = TRUE
-    )
-  ] <- 0
-  l <- s_l + iden
-  diag(d) <- .MxHelperSoftplus(c(uc_d))
-  sigma <- l %*% d %*% t(l)
-  0.5 * (sigma + t(sigma))
 }

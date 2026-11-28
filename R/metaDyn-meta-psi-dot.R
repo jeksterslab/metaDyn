@@ -8,13 +8,13 @@
                      psi_l_values,
                      psi_l_lbound,
                      psi_l_ubound) {
-  if (is.null(psi_d_lbound)) {
+  if (is.null(x = psi_d_lbound)) {
     psi_d_lbound <- -30
   }
-  if (is.null(psi_d_ubound)) {
+  if (is.null(x = psi_d_ubound)) {
     psi_d_ubound <- 650
   }
-  idx <- seq_len(r)
+  idx <- seq_len(length.out = r)
   if (psi_diag) {
     out <- .MetaPsiDiag(
       r = r,

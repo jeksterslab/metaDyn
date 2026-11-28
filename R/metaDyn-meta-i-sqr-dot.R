@@ -9,7 +9,7 @@
       name = "i_sqr"
     )
   )
-  idx <- seq_len(p)
+  idx <- seq_len(length.out = p)
   c(
     i_sqr,
     list(

@@ -1,24 +1,63 @@
+#' A Full OpenMx Matrix (Internal)
+#'
+#' Builds an `m` by `n` matrix as an OpenMx matrix of type
+#' `"Full"`.
+#' With `vec = TRUE`, it also builds a column vector
+#' (`<name>_vec`) of the free elements, labelled with
+#' their bracket labels, so that they can be extracted
+#' as a vector.
+#' No input checks: see [MxHelperFullMxMatrix()].
+#'
+#' @author Ivan Jacob Agaloos Pesigan
+#'
 #' @param m Positive integer.
 #'   Number of rows.
 #' @param n Positive integer.
 #'   Number of columns.
-#' @param values Numeric matrix.
-#'   Matrix of starting values.
-#' @param free_val Values for `.MxHelperFullFree`.
-#' @param lbound_val Lower bound values for `.MxHelperFullBound`.
-#' @param ubound_val Upper bound values for `.MxHelperFullBound`.
+#' @param free_val Logical vector or matrix, or `NULL`.
+#'   Which elements are free parameters.
+#'   A single value is recycled; `NULL` means all free.
+#' @param values Numeric vector or matrix, or `NULL`.
+#'   Starting values.
+#'   A single value is recycled; `NULL` means zeros.
+#' @param lbound_val Numeric vector or matrix, or `NULL`.
+#'   Lower bounds of the free elements.
+#'   A single value is recycled; `NULL` or `NA` means none.
+#' @param ubound_val Numeric vector or matrix, or `NULL`.
+#'   Upper bounds of the free elements.
+#'   A single value is recycled; `NULL` or `NA` means none.
 #' @param vec Logical.
-#'   If `vec = TRUE`,
-#'   create a matrix of only free parameters
-#'   that will be vectorized later in `.MxHelperFullMxMatrix`.
-#' @param row Character vector of row names.
-#'   If `row = NULL`,
-#'   the function will use `i_1`, `i_2`, \cdots `i_m`.
-#' @param col Character vector of column names.
-#'   If `col = NULL`,
-#'   the function will use `j_1`, `j_2`, \cdots `i_n`.
+#'   If `TRUE`, also return the bracket labels of the free elements,
+#'   for a column vector of free parameters.
+#' @param row Character vector or `NULL`.
+#'   Row names of the matrix.
+#'   If `NULL`, `i_1`, ..., `i_m`.
+#' @param col Character vector or `NULL`.
+#'   Column names of the matrix.
+#'   If `NULL`, `j_1`, ..., `j_n`.
 #' @param name Character string.
-#'   Name of the matrix.
+#'   Name of the matrix or algebra.
+#'
+#' @return Returns a named list of OpenMx matrices:
+#'   the matrix `name`, and with `vec = TRUE` and at least one
+#'   free element, the column vector `<name>_vec`.
+#'
+#' @examples
+#' .MxHelperFullMxMatrix(
+#'   m = 2,
+#'   n = 2,
+#'   free_val = NULL,
+#'   values = NULL,
+#'   lbound_val = NULL,
+#'   ubound_val = NULL,
+#'   vec = TRUE,
+#'   row = NULL,
+#'   col = NULL,
+#'   name = "beta"
+#' )
+#'
+#' @family Full Matrix Functions
+#' @keywords mxHelper internal
 #' @noRd
 .MxHelperFullMxMatrix <- function(m,
                                   n,
@@ -40,16 +79,16 @@
     vec = vec,
     name = name
   )
-  if (is.null(row)) {
+  if (is.null(x = row)) {
     row <- paste0(
       "i_",
-      seq_len(m)
+      seq_len(length.out = m)
     )
   }
-  if (is.null(col)) {
+  if (is.null(x = col)) {
     col <- paste0(
       "j_",
-      seq_len(n)
+      seq_len(length.out = n)
     )
   }
   out <- list()
@@ -76,17 +115,17 @@
       nm = name
     )
   )
-  if (is.matrix(matrices$vec)) {
+  if (is.matrix(x = matrices$vec)) {
     vec <- unique(
-      c(
+      x = c(
         stats::na.omit(
-          c(
+          object = c(
             matrices$vec
           )
         )
       )
     )
-    p <- length(vec)
+    p <- length(x = vec)
     if (p > 0) {
       vec_free <- OpenMx::mxMatrix(
         type = "Full",

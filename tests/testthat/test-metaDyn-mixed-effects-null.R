@@ -8,14 +8,9 @@ lapply(
                  v_hat,
                  gamma) {
     message(text)
-    set.seed(42)
-    if (!identical(Sys.getenv("NOT_CRAN"), "true") && !interactive()) {
-      message("CRAN: tests skipped.")
-      # nolint start
-      return(invisible(NULL))
-      # nolint end
-    }
-    if (identical(Sys.getenv("GITHUB_TEST"), "true")) {
+    set.seed(seed = 42)
+    testthat::skip_on_cran()
+    if (identical(x = Sys.getenv(x = "GITHUB_TEST"), y = "true")) {
       ci <- TRUE
       n <- 2000
       robust <- TRUE
@@ -27,14 +22,14 @@ lapply(
       tol <- 0.50
     }
     testthat::test_that(
-      text,
-      {
+      desc = text,
+      code = {
         testthat::skip_on_cran()
         v <- lapply(
-          X = seq_len(n),
+          X = seq_len(length.out = n),
           FUN = function(i) {
-            cov(
-              MASS::mvrnorm(
+            stats::cov(
+              x = MASS::mvrnorm(
                 n = 100,
                 mu = c(0, 0),
                 Sigma = v_hat
@@ -43,13 +38,13 @@ lapply(
           }
         )
         x <- lapply(
-          X = seq_len(n),
+          X = seq_len(length.out = n),
           FUN = function(i) {
-            rnorm(n = 3)
+            stats::rnorm(n = 3)
           }
         )
         y <- lapply(
-          X = seq_len(n),
+          X = seq_len(length.out = n),
           FUN = function(i) {
             epsilon <- MASS::mvrnorm(
               n = 1,
@@ -75,82 +70,82 @@ lapply(
           seed = 42
         )
         if (ci) {
-          print(fit)
-          vcov(fit)
-          summary(fit)
-          print(summary(fit))
-          confint(fit)
-          extract(fit)
-          vcov(fit, robust = TRUE)
-          confint(fit, robust = TRUE, ci_type = "mc")
-          summary(fit, robust = TRUE, ci_type = "mc")
+          print(x = fit)
+          stats::vcov(object = fit)
+          summary(object = fit)
+          print(x = summary(object = fit))
+          stats::confint(object = fit)
+          extract(object = fit)
+          stats::vcov(object = fit, robust = TRUE)
+          stats::confint(object = fit, robust = TRUE, ci_type = "mc")
+          summary(object = fit, robust = TRUE, ci_type = "mc")
         }
-        coefs <- coef(fit)
+        coefs <- stats::coef(object = fit)
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              round(
-                x = coefs[grep("^alpha", names(coefs))],
+              x = round(
+                x = coefs[grep(pattern = "^alpha", x = names(x = coefs))],
                 digits = 0
               ) - alpha
             ) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              round(
-                x = c(mxEval(alpha, fit$output)),
+              x = round(
+                x = c(OpenMx::mxEval(expression = alpha, model = fit$output)),
                 digits = 0
               ) - alpha
             ) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              round(
-                x = coefs[grep("^gamma", names(coefs))],
+              x = round(
+                x = coefs[grep(pattern = "^gamma", x = names(x = coefs))],
                 digits = 1
               ) - c(gamma)
             ) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              round(
-                x = mxEval(gamma, fit$output),
+              x = round(
+                x = OpenMx::mxEval(expression = gamma, model = fit$output),
                 digits = 1
               ) - gamma
             ) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              round(
-                x = mxEval(tau_sqr, fit$output),
+              x = round(
+                x = OpenMx::mxEval(expression = tau_sqr, model = fit$output),
                 digits = 1
               ) - tau_sqr
             ) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              round(
+              x = round(
                 x = c(
-                  mxEval(v_hat, fit$output)
+                  OpenMx::mxEval(expression = v_hat, model = fit$output)
                 ),
                 digits = 1
               ) - c(
-                diag(v_hat)
+                diag(x = v_hat)
               )
             ) <= tol
           )
         )
-        if (requireNamespace("metaSEM")) {
+        if (requireNamespace(package = "metaSEM")) {
           # benchmark with metaSEM
           ldl_tau_sqr <- metaDyn:::.MxHelperLDL(tau_sqr)
           tau_sqr_d <- ldl_tau_sqr$uc_d
@@ -163,10 +158,10 @@ lapply(
             fixed_x = TRUE,
             seed = 42
           )
-          coefs <- coef(fit)
-          summary_table <- summary(fit)
+          coefs <- stats::coef(object = fit)
+          summary_table <- summary(object = fit)
           y <- do.call(what = "rbind", args = y)
-          colnames(y) <- c("y1", "y2")
+          colnames(x = y) <- c("y1", "y2")
           v <- do.call(
             what = "rbind",
             args = lapply(
@@ -181,59 +176,61 @@ lapply(
               }
             )
           )
-          colnames(v) <- c("y1y1", "y2y1", "y2y2")
+          colnames(x = v) <- c("y1y1", "y2y1", "y2y2")
           x <- do.call(what = "rbind", args = x)
-          colnames(x) <- c("x1", "x2", "x3")
+          colnames(x = x) <- c("x1", "x2", "x3")
           data <- as.data.frame(
-            cbind(
+            x = cbind(
               y,
               v,
               x
             )
           )
-          metasem <- meta(
+          metasem <- metaSEM::meta(
             y = cbind(y1, y2),
             v = cbind(y1y1, y2y1, y2y2),
             x = cbind(x1, x2, x3),
             data = data
           )
-          coefs_metasem <- coef(metasem)
-          vcovs_metasem <- vcov(metasem)
-          summary_table_metasem <- summary(metasem)
+          coefs_metasem <- stats::coef(object = metasem)
+          vcovs_metasem <- stats::vcov(object = metasem)
+          summary_table_metasem <- summary(object = metasem)
           testthat::expect_true(
-            all(
+            object = all(
               abs(
-                coefs[1:2] - coefs_metasem[1:2]
+                x = coefs[1:2] - coefs_metasem[1:2]
               ) <= 0.001
             )
           )
           testthat::expect_true(
-            all(
+            object = all(
               abs(
-                c(mxEval(alpha, fit$output)) - coefs_metasem[1:2]
+                x = c(
+                  OpenMx::mxEval(expression = alpha, model = fit$output)
+                ) - coefs_metasem[1:2]
               ) <= 0.001
             )
           )
           testthat::expect_true(
-            all(
+            object = all(
               abs(
-                summary_table[1:11, 1] - coefs_metasem
+                x = summary_table[1:11, 1] - coefs_metasem
               ) <= 0.001
             )
           )
           testthat::expect_true(
-            all(
+            object = all(
               abs(
-                c(
-                  mxEval(tau_sqr, fit$output)
+                x = c(
+                  OpenMx::mxEval(expression = tau_sqr, model = fit$output)
                 )[c(1, 2, 4)] - coefs_metasem[9:11]
               ) <= 0.001
             )
           )
           testthat::expect_true(
-            all(
+            object = all(
               abs(
-                summary_table[1:11, 2] - sqrt(diag(vcovs_metasem))
+                x = summary_table[1:11, 2] - sqrt(x = diag(x = vcovs_metasem))
               ) <= 0.001
             )
           )
@@ -243,8 +240,8 @@ lapply(
   },
   text = "test-metaDyn-mixed-effects-null",
   alpha = rep(x = 0.50, times = 2),
-  tau_sqr = 0.50 * diag(2),
-  v_hat = 0.10 * diag(2),
+  tau_sqr = 0.50 * diag(x = 2),
+  v_hat = 0.10 * diag(x = 2),
   gamma = matrix(
     data = 0.50,
     nrow = 2,

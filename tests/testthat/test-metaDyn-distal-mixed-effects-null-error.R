@@ -12,14 +12,9 @@ lapply(
                  omega,
                  psi) {
     message(text)
-    set.seed(42)
-    if (!identical(Sys.getenv("NOT_CRAN"), "true") && !interactive()) {
-      message("CRAN: tests skipped.")
-      # nolint start
-      return(invisible(NULL))
-      # nolint end
-    }
-    if (identical(Sys.getenv("GITHUB_TEST"), "true")) {
+    set.seed(seed = 42)
+    testthat::skip_on_cran()
+    if (identical(x = Sys.getenv(x = "GITHUB_TEST"), y = "true")) {
       ci <- TRUE
       n <- 2000
       robust <- TRUE
@@ -31,14 +26,14 @@ lapply(
       tol <- 0.50
     }
     testthat::test_that(
-      text,
-      {
+      desc = text,
+      code = {
         testthat::skip_on_cran()
         v <- lapply(
-          X = seq_len(n),
+          X = seq_len(length.out = n),
           FUN = function(i) {
-            cov(
-              MASS::mvrnorm(
+            stats::cov(
+              x = MASS::mvrnorm(
                 n = 100,
                 mu = c(0, 0),
                 Sigma = v_hat
@@ -47,13 +42,13 @@ lapply(
           }
         )
         x <- lapply(
-          X = seq_len(n),
+          X = seq_len(length.out = n),
           FUN = function(i) {
-            rnorm(n = 3)
+            stats::rnorm(n = 3)
           }
         )
         eta <- lapply(
-          X = seq_len(n),
+          X = seq_len(length.out = n),
           FUN = function(i) {
             upsilon <- MASS::mvrnorm(
               n = 1,
@@ -66,7 +61,7 @@ lapply(
           }
         )
         y <- lapply(
-          X = seq_len(n),
+          X = seq_len(length.out = n),
           FUN = function(i) {
             epsilon <- MASS::mvrnorm(
               n = 1,
@@ -79,7 +74,7 @@ lapply(
           }
         )
         z <- lapply(
-          X = seq_len(n),
+          X = seq_len(length.out = n),
           FUN = function(i) {
             delta <- MASS::mvrnorm(
               n = 1,
@@ -92,7 +87,7 @@ lapply(
           }
         )
         testthat::expect_error(
-          Meta(
+          object = Meta(
             y = y,
             v = v,
             x = x,
@@ -107,7 +102,7 @@ lapply(
           )
         )
         testthat::expect_error(
-          Meta(
+          object = Meta(
             y = y,
             v = v,
             x = x,
@@ -122,7 +117,7 @@ lapply(
           )
         )
         testthat::expect_error(
-          Meta(
+          object = Meta(
             y = y,
             v = v,
             x = x,
@@ -137,7 +132,7 @@ lapply(
           )
         )
         testthat::expect_error(
-          Meta(
+          object = Meta(
             y = y,
             v = v,
             x = x,
@@ -152,7 +147,7 @@ lapply(
           )
         )
         testthat::expect_error(
-          Meta(
+          object = Meta(
             y = y,
             v = v,
             x = x,
@@ -167,7 +162,7 @@ lapply(
           )
         )
         testthat::expect_error(
-          Meta(
+          object = Meta(
             y = y,
             v = v,
             x = x,
@@ -182,7 +177,7 @@ lapply(
           )
         )
         testthat::expect_error(
-          Meta(
+          object = Meta(
             y = y,
             v = v,
             x = x,
@@ -197,7 +192,7 @@ lapply(
           )
         )
         testthat::expect_error(
-          Meta(
+          object = Meta(
             y = y,
             v = v,
             x = x,
@@ -213,7 +208,7 @@ lapply(
           )
         )
         testthat::expect_error(
-          Meta(
+          object = Meta(
             y = y,
             v = v,
             x = x,
@@ -228,7 +223,7 @@ lapply(
           )
         )
         testthat::expect_error(
-          Meta(
+          object = Meta(
             y = y,
             v = v,
             x = x,
@@ -243,7 +238,7 @@ lapply(
           )
         )
         testthat::expect_error(
-          Meta(
+          object = Meta(
             y = y,
             v = v,
             x = x,
@@ -259,7 +254,7 @@ lapply(
           )
         )
         testthat::expect_error(
-          Meta(
+          object = Meta(
             y = y,
             v = v,
             x = lapply(
@@ -281,8 +276,8 @@ lapply(
   },
   text = "test-metaDyn-distal-mixed-effects-null-error",
   alpha = rep(x = 0.50, times = 2),
-  tau_sqr = 0.50 * diag(2),
-  v_hat = 0.10 * diag(2),
+  tau_sqr = 0.50 * diag(x = 2),
+  v_hat = 0.10 * diag(x = 2),
   gamma = matrix(
     data = 0.50,
     nrow = 2,
@@ -299,5 +294,5 @@ lapply(
     nrow = 4,
     ncol = 3
   ),
-  psi = 0.50 * diag(4)
+  psi = 0.50 * diag(x = 4)
 )

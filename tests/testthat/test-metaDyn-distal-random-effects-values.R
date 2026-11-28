@@ -10,14 +10,9 @@ lapply(
                  phi,
                  psi) {
     message(text)
-    set.seed(42)
-    if (!identical(Sys.getenv("NOT_CRAN"), "true") && !interactive()) {
-      message("CRAN: tests skipped.")
-      # nolint start
-      return(invisible(NULL))
-      # nolint end
-    }
-    if (identical(Sys.getenv("GITHUB_TEST"), "true")) {
+    set.seed(seed = 42)
+    testthat::skip_on_cran()
+    if (identical(x = Sys.getenv(x = "GITHUB_TEST"), y = "true")) {
       ci <- TRUE
       n <- 2000
       robust <- TRUE
@@ -29,14 +24,14 @@ lapply(
       tol <- 0.50
     }
     testthat::test_that(
-      text,
-      {
+      desc = text,
+      code = {
         testthat::skip_on_cran()
         v <- lapply(
-          X = seq_len(n),
+          X = seq_len(length.out = n),
           FUN = function(i) {
-            cov(
-              MASS::mvrnorm(
+            stats::cov(
+              x = MASS::mvrnorm(
                 n = 100,
                 mu = c(0, 0),
                 Sigma = v_hat
@@ -45,7 +40,7 @@ lapply(
           }
         )
         eta <- lapply(
-          X = seq_len(n),
+          X = seq_len(length.out = n),
           FUN = function(i) {
             upsilon <- MASS::mvrnorm(
               n = 1,
@@ -58,7 +53,7 @@ lapply(
           }
         )
         y <- lapply(
-          X = seq_len(n),
+          X = seq_len(length.out = n),
           FUN = function(i) {
             epsilon <- MASS::mvrnorm(
               n = 1,
@@ -71,7 +66,7 @@ lapply(
           }
         )
         z <- lapply(
-          X = seq_len(n),
+          X = seq_len(length.out = n),
           FUN = function(i) {
             delta <- MASS::mvrnorm(
               n = 1,
@@ -97,22 +92,22 @@ lapply(
           fixed_x = TRUE,
           alpha_free = rep(
             x = TRUE,
-            times = length(alpha)
+            times = length(x = alpha)
           ),
           alpha_values = alpha,
           alpha_lbound = alpha - 10,
           alpha_ubound = alpha + 10,
           tau_sqr_d_free = rep(
             x = TRUE,
-            times = length(tau_sqr_d)
+            times = length(x = tau_sqr_d)
           ),
           tau_sqr_d_values = tau_sqr_d,
           tau_sqr_d_lbound = -30,
           tau_sqr_d_ubound = 600,
           tau_sqr_l_free = matrix(
             data = TRUE,
-            nrow = nrow(tau_sqr_l),
-            ncol = ncol(tau_sqr_l)
+            nrow = nrow(x = tau_sqr_l),
+            ncol = ncol(x = tau_sqr_l)
           ),
           tau_sqr_l_values = tau_sqr_l,
           tau_sqr_l_lbound = -10,
@@ -128,8 +123,8 @@ lapply(
           psi_d_ubound = 600,
           psi_l_free = matrix(
             data = TRUE,
-            nrow = nrow(psi_l),
-            ncol = ncol(psi_l)
+            nrow = nrow(x = psi_l),
+            ncol = ncol(x = psi_l)
           ),
           psi_l_values = psi_l,
           psi_l_lbound = -10,
@@ -138,106 +133,106 @@ lapply(
           seed = 42
         )
         if (ci) {
-          print(fit)
-          vcov(fit)
-          summary(fit)
-          print(summary(fit))
-          confint(fit)
-          extract(fit)
-          vcov(fit, robust = TRUE)
-          confint(fit, robust = TRUE, ci_type = "mc")
-          summary(fit, robust = TRUE, ci_type = "mc")
+          print(x = fit)
+          stats::vcov(object = fit)
+          summary(object = fit)
+          print(x = summary(object = fit))
+          stats::confint(object = fit)
+          extract(object = fit)
+          stats::vcov(object = fit, robust = TRUE)
+          stats::confint(object = fit, robust = TRUE, ci_type = "mc")
+          summary(object = fit, robust = TRUE, ci_type = "mc")
         }
-        coefs <- coef(fit)
+        coefs <- stats::coef(object = fit)
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              round(
-                x = coefs[grep("^alpha", names(coefs))],
+              x = round(
+                x = coefs[grep(pattern = "^alpha", x = names(x = coefs))],
                 digits = 0
               ) - alpha
             ) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              round(
-                x = c(mxEval(alpha, fit$output)),
+              x = round(
+                x = c(OpenMx::mxEval(expression = alpha, model = fit$output)),
                 digits = 0
               ) - alpha
             ) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              round(
-                x = mxEval(tau_sqr, fit$output),
+              x = round(
+                x = OpenMx::mxEval(expression = tau_sqr, model = fit$output),
                 digits = 1
               ) - tau_sqr
             ) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              round(
+              x = round(
                 x = c(
-                  mxEval(v_hat, fit$output)
+                  OpenMx::mxEval(expression = v_hat, model = fit$output)
                 ),
                 digits = 1
               ) - c(
-                diag(v_hat)
+                diag(x = v_hat)
               )
             ) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              round(
-                x = coefs[grep("^kappa", names(coefs))],
+              x = round(
+                x = coefs[grep(pattern = "^kappa", x = names(x = coefs))],
                 digits = 0
               ) - kappa
             ) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              round(
-                x = c(mxEval(kappa, fit$output)),
+              x = round(
+                x = c(OpenMx::mxEval(expression = kappa, model = fit$output)),
                 digits = 0
               ) - kappa
             ) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              round(
-                x = coefs[grep("^phi", names(coefs))],
+              x = round(
+                x = coefs[grep(pattern = "^phi", x = names(x = coefs))],
                 digits = 0
               ) - c(phi)
             ) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              round(
-                x = mxEval(phi, fit$output),
+              x = round(
+                x = OpenMx::mxEval(expression = phi, model = fit$output),
                 digits = 0
               ) - phi
             ) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              round(
-                x = mxEval(psi, fit$output),
+              x = round(
+                x = OpenMx::mxEval(expression = psi, model = fit$output),
                 digits = 1
               ) - psi
             ) <= tol
@@ -248,13 +243,13 @@ lapply(
   },
   text = "test-metaDyn-distal-random-effects-values",
   alpha = rep(x = 0.50, times = 2),
-  tau_sqr = 0.50 * diag(2),
-  v_hat = 0.10 * diag(2),
+  tau_sqr = 0.50 * diag(x = 2),
+  v_hat = 0.10 * diag(x = 2),
   kappa = rep(x = 0.50, times = 4),
   phi = matrix(
     data = 0.50,
     nrow = 4,
     ncol = 2
   ),
-  psi = 0.50 * diag(4)
+  psi = 0.50 * diag(x = 4)
 )

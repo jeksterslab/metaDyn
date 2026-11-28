@@ -1,19 +1,53 @@
+#' Arguments of a Full OpenMx Matrix (Internal)
+#'
+#' Builds the free elements, values, labels, and bounds of an `m` by `n` matrix
+#' for `OpenMx::mxMatrix()`.
+#' Labels and bounds of fixed elements are set to `NA`.
+#' No input checks: see [MxHelperFullPrepMatrices()].
+#'
+#' @author Ivan Jacob Agaloos Pesigan
+#'
 #' @param m Positive integer.
 #'   Number of rows.
 #' @param n Positive integer.
 #'   Number of columns.
-#' @param values Vector or matrix of starting values.
-#'   If `values = NULL`,
-#'   starting values will be a zero matrix.
-#' @param free_val Values for `.MxHelperFullFree`.
-#' @param lbound_val Lower bound values for `.MxHelperFullBound`.
-#' @param ubound_val Upper bound values for `.MxHelperFullBound`.
+#' @param free_val Logical vector or matrix, or `NULL`.
+#'   Which elements are free parameters.
+#'   A single value is recycled; `NULL` means all free.
+#' @param values Numeric vector or matrix, or `NULL`.
+#'   Starting values.
+#'   A single value is recycled; `NULL` means zeros.
+#' @param lbound_val Numeric vector or matrix, or `NULL`.
+#'   Lower bounds of the free elements.
+#'   A single value is recycled; `NULL` or `NA` means none.
+#' @param ubound_val Numeric vector or matrix, or `NULL`.
+#'   Upper bounds of the free elements.
+#'   A single value is recycled; `NULL` or `NA` means none.
 #' @param vec Logical.
-#'   If `vec = TRUE`,
-#'   create a matrix of only free parameters
-#'   that will be vectorized later in `.MxHelperFullMxMatrix`.
+#'   If `TRUE`, also return the bracket labels of the free elements,
+#'   for a column vector of free parameters.
 #' @param name Character string.
-#'   Name of the matrix.
+#'   Name of the matrix or algebra.
+#'
+#' @return Returns a list with the elements
+#'   `free`, `values`, `labels`, `lbound`, `ubound`, and `vec`
+#'   (the bracket labels of the free elements, or `FALSE`
+#'   when `vec = FALSE`).
+#'
+#' @examples
+#' .MxHelperFullPrepMatrices(
+#'   m = 2,
+#'   n = 2,
+#'   free_val = NULL,
+#'   values = NULL,
+#'   lbound_val = NULL,
+#'   ubound_val = NULL,
+#'   vec = TRUE,
+#'   name = "beta"
+#' )
+#'
+#' @family Full Matrix Functions
+#' @keywords mxHelper internal
 #' @noRd
 .MxHelperFullPrepMatrices <- function(m,
                                       n,
@@ -60,8 +94,8 @@
     n = n,
     val = ubound_val
   )
-  for (j in seq_len(n)) {
-    for (i in seq_len(m)) {
+  for (j in seq_len(length.out = n)) {
+    for (i in seq_len(length.out = m)) {
       if (!free[i, j]) {
         labels[i, j] <- NA
         lbound[i, j] <- NA

@@ -1,6 +1,6 @@
 Package: metaDyn
 Title: Multivariate Meta-Analysis of Dynamic Model Estimates
-Version: 1.0.4
+Version: 1.0.4.9002
 Authors@R: 
     person(given = "Ivan Jacob Agaloos",
            family = "Pesigan",
@@ -20,9 +20,9 @@ Depends: R (>= 4.1.0), OpenMx (>= 2.22.10)
 Imports: Matrix, fitVARMxID (>= 1.0.6)
 Suggests: knitr, rmarkdown, testthat, simStateSpace, MASS, metaSEM,
         expm
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1.9000
 NeedsCompilation: no
-Packaged: 2026-09-05 08:29:39 UTC; root
+Packaged: 2026-11-28 20:42:47 UTC; root
 Author: Ivan Jacob Agaloos Pesigan [aut, cre, cph] (ORCID:
     <https://orcid.org/0000-0003-4818-8420>)
 Maintainer: Ivan Jacob Agaloos Pesigan <r.jeksterslab@gmail.com>

@@ -1,9 +1,9 @@
 .MetaIndirect <- function(ynames,
                           xnames,
                           znames) {
-  p <- length(ynames)
-  m <- length(xnames)
-  r <- length(znames)
+  p <- length(x = ynames)
+  m <- length(x = xnames)
+  r <- length(x = znames)
   # Direct effect: x to z
   direct <- OpenMx::mxAlgebraFromString(
     algString = "omega",
@@ -18,8 +18,8 @@
     nrow = r,
     ncol = m
   )
-  for (j in seq_len(m)) {
-    for (i in seq_len(r)) {
+  for (j in seq_len(length.out = m)) {
+    for (i in seq_len(length.out = r)) {
       direct_idx[i, j] <- paste0(
         "de[",
         i,
@@ -59,8 +59,8 @@
     nrow = r,
     ncol = m
   )
-  for (j in seq_len(m)) {
-    for (i in seq_len(r)) {
+  for (j in seq_len(length.out = m)) {
+    for (i in seq_len(length.out = r)) {
       indirect_idx[i, j] <- paste0(
         "ie[",
         i,
@@ -97,8 +97,8 @@
     nrow = r,
     ncol = m
   )
-  for (j in seq_len(m)) {
-    for (i in seq_len(r)) {
+  for (j in seq_len(length.out = m)) {
+    for (i in seq_len(length.out = r)) {
       total_idx[i, j] <- paste0(
         "te[",
         i,
@@ -125,14 +125,14 @@
   # x_j to eta_k to z_i
   # Element is phi[i, k] * gamma[k, j].
   grid_xyz <- expand.grid(
-    z = seq_len(r),
-    y = seq_len(p),
-    x = seq_len(m),
+    z = seq_len(length.out = r),
+    y = seq_len(length.out = p),
+    x = seq_len(length.out = m),
     KEEP.OUT.ATTRS = FALSE,
     stringsAsFactors = FALSE
   )
   indirect_xyz <- lapply(
-    X = seq_len(nrow(grid_xyz)),
+    X = seq_len(length.out = nrow(x = grid_xyz)),
     FUN = function(idx) {
       zi <- grid_xyz$z[idx]
       yi <- grid_xyz$y[idx]

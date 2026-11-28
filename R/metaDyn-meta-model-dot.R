@@ -64,14 +64,14 @@
   if (distal) {
     znames <- paste0(
       "z",
-      seq_len(r)
+      seq_len(length.out = r)
     )
     dimnames <- znames
   } else {
     znames <- NULL
     dimnames <- c()
   }
-  idx <- seq_len(p)
+  idx <- seq_len(length.out = p)
   ynames <- paste0(
     "y",
     idx
@@ -96,7 +96,7 @@
   if (covariate) {
     xnames <- paste0(
       "x",
-      seq_len(m)
+      seq_len(length.out = m)
     )
   } else {
     xnames <- NULL

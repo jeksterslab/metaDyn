@@ -14,12 +14,9 @@ lapply(
                  omega,
                  psi) {
     message(text)
-    set.seed(42)
-    if (!identical(Sys.getenv("NOT_CRAN"), "true") && !interactive()) {
-      message("CRAN: tests skipped.")
-      return(invisible(NULL))
-    }
-    if (identical(Sys.getenv("GITHUB_TEST"), "true")) {
+    set.seed(seed = 42)
+    testthat::skip_on_cran()
+    if (identical(x = Sys.getenv(x = "GITHUB_TEST"), y = "true")) {
       ci <- TRUE
       n <- 2000
       robust <- TRUE
@@ -31,14 +28,14 @@ lapply(
       tol <- 0.50
     }
     testthat::test_that(
-      text,
-      {
+      desc = text,
+      code = {
         testthat::skip_on_cran()
         v <- lapply(
-          X = seq_len(n),
+          X = seq_len(length.out = n),
           FUN = function(i) {
-            cov(
-              MASS::mvrnorm(
+            stats::cov(
+              x = MASS::mvrnorm(
                 n = 100,
                 mu = c(0, 0),
                 Sigma = v_hat
@@ -47,7 +44,7 @@ lapply(
           }
         )
         x <- lapply(
-          X = seq_len(n),
+          X = seq_len(length.out = n),
           FUN = function(i) {
             c(
               MASS::mvrnorm(
@@ -59,7 +56,7 @@ lapply(
           }
         )
         eta <- lapply(
-          X = seq_len(n),
+          X = seq_len(length.out = n),
           FUN = function(i) {
             upsilon <- MASS::mvrnorm(
               n = 1,
@@ -72,7 +69,7 @@ lapply(
           }
         )
         y <- lapply(
-          X = seq_len(n),
+          X = seq_len(length.out = n),
           FUN = function(i) {
             epsilon <- MASS::mvrnorm(
               n = 1,
@@ -85,11 +82,11 @@ lapply(
           }
         )
         z <- lapply(
-          X = seq_len(n),
+          X = seq_len(length.out = n),
           FUN = function(i) {
             delta <- MASS::mvrnorm(
               n = 1,
-              mu = rep(0, length(kappa)),
+              mu = rep(x = 0, length(x = kappa)),
               Sigma = psi
             )
             c(
@@ -108,27 +105,27 @@ lapply(
           seed = 42
         )
         if (ci) {
-          print(fit)
-          vcov(fit)
-          summary(fit)
-          print(summary(fit))
-          confint(fit)
-          extract(fit)
-          vcov(fit, robust = TRUE)
-          confint(fit, robust = TRUE, ci_type = "mc")
-          summary(fit, robust = TRUE, ci_type = "mc")
+          print(x = fit)
+          stats::vcov(object = fit)
+          summary(object = fit)
+          print(x = summary(object = fit))
+          stats::confint(object = fit)
+          extract(object = fit)
+          stats::vcov(object = fit, robust = TRUE)
+          stats::confint(object = fit, robust = TRUE, ci_type = "mc")
+          summary(object = fit, robust = TRUE, ci_type = "mc")
         }
-        extracted <- extract(fit)
+        extracted <- extract(object = fit)
         testthat::expect_false(
-          is.null(extracted$mu_x)
+          object = is.null(x = extracted$mu_x)
         )
         testthat::expect_false(
-          is.null(extracted$sigma_x)
+          object = is.null(x = extracted$sigma_x)
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              round(
+              x = round(
                 x = c(extracted$mu_x),
                 digits = 0
               ) - mu_x
@@ -136,9 +133,9 @@ lapply(
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              round(
+              x = round(
                 x = extracted$sigma_x,
                 digits = 1
               ) - sigma_x
@@ -146,50 +143,50 @@ lapply(
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              round(
-                x = mxEval(gamma, fit$output),
+              x = round(
+                x = OpenMx::mxEval(expression = gamma, model = fit$output),
                 digits = 1
               ) - gamma
             ) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              round(
-                x = mxEval(phi, fit$output),
+              x = round(
+                x = OpenMx::mxEval(expression = phi, model = fit$output),
                 digits = 0
               ) - phi
             ) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              round(
-                x = mxEval(omega, fit$output),
+              x = round(
+                x = OpenMx::mxEval(expression = omega, model = fit$output),
                 digits = 1
               ) - omega
             ) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              round(
-                x = mxEval(indirect, fit$output),
+              x = round(
+                x = OpenMx::mxEval(expression = indirect, model = fit$output),
                 digits = 2
               ) - phi %*% gamma
             ) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              round(
-                x = mxEval(total, fit$output),
+              x = round(
+                x = OpenMx::mxEval(expression = total, model = fit$output),
                 digits = 2
               ) - (phi %*% gamma + omega)
             ) <= tol
@@ -200,10 +197,10 @@ lapply(
   },
   text = "test-metaDyn-distal-mixed-effects-stochastic-x",
   alpha = rep(x = 0.50, times = 2),
-  tau_sqr = 0.50 * diag(2),
-  v_hat = 0.10 * diag(2),
+  tau_sqr = 0.50 * diag(x = 2),
+  v_hat = 0.10 * diag(x = 2),
   mu_x = c(0.25, -0.25, 0.50),
-  sigma_x = diag(c(0.50, 0.75, 1.00)),
+  sigma_x = diag(x = c(0.50, 0.75, 1.00)),
   gamma = matrix(
     data = 0.50,
     nrow = 2,
@@ -220,5 +217,5 @@ lapply(
     nrow = 4,
     ncol = 3
   ),
-  psi = 0.50 * diag(4)
+  psi = 0.50 * diag(x = 4)
 )
