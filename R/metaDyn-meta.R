@@ -42,7 +42,7 @@
 #'   `tau_sqr` is a symmetric matrix.
 #' @param tau_sqr_d_free Logical vector
 #'   indicating free/fixed status of the elements of `tau_sqr_d`.
-#'   If `NULL`, all element of `tau_sqr_d` are free.
+#'   If `NULL`, all elements of `tau_sqr_d` are free.
 #' @param tau_sqr_d_values Numeric vector
 #'   with starting values for `tau_sqr_d`.
 #'   If `NULL`, defaults to a vector of ones.
@@ -76,7 +76,7 @@
 #'   Optional vector of upper bound values for `mu_x`.
 #' @param sigma_x_d_free Logical vector
 #'   indicating free/fixed status of the elements of `sigma_x_d`.
-#'   If `NULL`, all element of `sigma_x_d` are free.
+#'   If `NULL`, all elements of `sigma_x_d` are free.
 #' @param sigma_x_d_values Numeric vector
 #'   with starting values for `sigma_x_d`.
 #'   If `NULL`, defaults to a vector of ones.
@@ -89,7 +89,6 @@
 #' @param sigma_x_l_free Logical matrix
 #'   indicating which strictly-lower-triangular elements
 #'   of `sigma_x_l` are free.
-#'   Ignored if `sigma_x_diag = TRUE`.
 #' @param sigma_x_l_values Numeric matrix
 #'   of starting values for the strictly-lower-triangular elements
 #'   of `sigma_x_l`.
@@ -139,7 +138,7 @@
 #'   `psi` is a symmetric matrix.
 #' @param psi_d_free Logical vector
 #'   indicating free/fixed status of the elements of `psi_d`.
-#'   If `NULL`, all element of `psi_d` are free.
+#'   If `NULL`, all elements of `psi_d` are free.
 #' @param psi_d_values Numeric vector
 #'   with starting values for `psi_d`.
 #'   If `NULL`, defaults to a vector of ones.
@@ -165,13 +164,17 @@
 #'   If `NULL`, no upper bounds are set.
 #' @param check_estimates Logical.
 #'   Check elements of `v` for positive definiteness.
+#'   An element fails the test
+#'   if its smallest eigenvalue is at most `1e-8` times
+#'   its largest absolute eigenvalue.
 #'   If the test fails, the function generates a near positive definite matrix
 #'   to replace the original using [Matrix::nearPD()].
+#'   The elements replaced are reported in `v_adjusted`.
 #' @param robust Logical.
 #'   If `TRUE`,
 #'   calculate robust (sandwich) sampling variance-covariance matrix
 #'   in stage 2.
-#' @param alpha NUmeric.
+#' @param alpha Numeric.
 #'   Alpha for test of significance and confidence intervals.
 #' @param tries_explore Integer.
 #'   Number of extra tries for the wide exploration phase.
@@ -183,6 +186,7 @@
 #' @param silent Logical.
 #'   If `TRUE`, suppresses messages during the model fitting stage.
 #' @param seed Random seed for reproducibility.
+#'   The random number state of the session is restored on exit.
 #' @param ncores Positive integer.
 #'   Number of cores to use.
 #'
@@ -195,6 +199,35 @@
 #'     \item{output}{A fitted OpenMx model.}
 #'     \item{robust}{Output from [OpenMx::imxRobustSE()]
 #'         with argument `details = TRUE` if `robust = TRUE`.}
+#'     \item{converged}{Logical.
+#'         `TRUE` if the final fit has an acceptable status code,
+#'         a small gradient, a positive definite Hessian,
+#'         and no parameter at a bound
+#'         (other than the lower bound of the heterogeneity variances).
+#'         See also [fitVARMxID::converged()].}
+#'     \item{v_adjusted}{Logical vector.
+#'         `TRUE` for each element of `v`
+#'         replaced with [Matrix::nearPD()]
+#'         (see `check_estimates`).}
+#'     \item{parameters}{List.
+#'         `k` (free parameters), `n` (units),
+#'         `d` (observed values per unit),
+#'         `estimable` (logical), and `reasons`.
+#'         `estimable` is `FALSE`, with a warning,
+#'         when `k > n * d`,
+#'         or when a random-effects model has `n <= p + m`
+#'         (`p` elements of `y_i`, `m` covariates).}
+#'     \item{tau_sqr_boundary}{List or `NULL`
+#'         (fixed-effect models).
+#'         `eigen_min` (the smallest eigenvalue of the estimated `tau_sqr`),
+#'         `near_singular` (`eigen_min < 1e-8`),
+#'         and `near_zero` (variances at most `1e-6`).
+#'         Wald intervals are not valid tests of a zero variance.}
+#'     \item{admissible}{Logical.
+#'         `TRUE` when every parameter estimate,
+#'         and every estimate, standard error, and limit
+#'         of the Wald intervals, is finite.
+#'         It does not depend on `converged`.}
 #'   }
 #'
 #' @examples
@@ -355,12 +388,18 @@ Meta <- function(y,
                  max_attempts = 10,
                  silent = FALSE,
                  ncores = NULL) {
-  if (!is.null(x) && fixed_x) {
+  p <- .CheckMetaInput(
+    y = y,
+    v = v,
+    x = x,
+    z = z
+  )
+  if (!is.null(x = x) && fixed_x) {
     x_mat <- do.call(
       what = "rbind",
       args = x
     )
-    if (anyNA(x_mat)) {
+    if (anyNA(x = x_mat)) {
       stop(
         paste(
           "There are missing values in x.",
@@ -398,41 +437,35 @@ Meta <- function(y,
     psi_l_free = psi_l_free,
     psi_l_values = psi_l_values
   )
-  p <- length(y[[1]])
-  n <- length(y)
-  stopifnot(
-    length(v) == length(y)
-  )
-  if (is.null(x)) {
+  n <- length(x = y)
+  if (is.null(x = x)) {
     m <- NULL
     covariate <- FALSE
   } else {
-    m <- length(x[[1]])
-    stopifnot(
-      length(x) == length(y)
-    )
+    m <- length(x = x[[1]])
     covariate <- TRUE
   }
-  if (is.null(z)) {
+  if (is.null(x = z)) {
     r <- NULL
     distal <- FALSE
   } else {
-    r <- length(z[[1]])
-    stopifnot(
-      length(z) == length(y)
-    )
+    r <- length(x = z[[1]])
     distal <- TRUE
   }
   if (check_estimates) {
     estimates <- .CheckEstimates(
       y = y,
       v = v,
-      p = p,
-      ynames = paste0("y", seq_len(p)),
-      ncores = ncores
+      ynames = paste0("y", seq_len(length.out = p))
     )
     y <- estimates$y
     v <- estimates$v
+    v_adjusted <- estimates$adjusted
+  } else {
+    v_adjusted <- stats::setNames(
+      object = rep(x = FALSE, times = n),
+      nm = names(x = y)
+    )
   }
   args <- list(
     y = y,
@@ -507,7 +540,7 @@ Meta <- function(y,
     silent = silent,
     ncores = ncores
   )
-  output <- .MetaFit(
+  fit <- .MetaFit(
     y = y,
     v = v,
     x = x,
@@ -578,11 +611,12 @@ Meta <- function(y,
     silent = silent,
     ncores = ncores
   )
+  output <- fit$model
   if (robust) {
     utils::capture.output(
       suppressMessages(
-        suppressWarnings(
-          sandwich <- OpenMx::imxRobustSE(
+        expr = suppressWarnings(
+          expr = sandwich <- OpenMx::imxRobustSE(
             model = output,
             details = TRUE
           )
@@ -597,11 +631,20 @@ Meta <- function(y,
     args = args,
     fun = "Meta",
     output = output,
-    robust = sandwich
+    robust = sandwich,
+    converged = fit$converged,
+    v_adjusted = v_adjusted,
+    parameters = fit$estimable,
+    tau_sqr_boundary = .MetaBoundary(
+      model = output
+    )
   )
-  class(out) <- c(
+  class(x = out) <- c(
     "metadynmeta",
-    class(out)
+    class(x = out)
+  )
+  out$admissible <- .MetaAdmissible(
+    object = out
   )
   out
 }

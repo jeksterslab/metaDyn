@@ -1,101 +1,70 @@
+#' Check the Sampling Covariance Matrices
+#'
+#' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @details Names the elements of each `y` with `ynames`
+#'   and replaces each `v` that is not positive definite,
+#'   relative to its own scale
+#'   (smallest eigenvalue `<= tol` times the largest absolute eigenvalue),
+#'   with the nearest positive definite matrix from [Matrix::nearPD()].
+#'
+#' @param y List of numeric vectors.
+#' @param v List of sampling covariance matrices.
+#' @param ynames Character vector.
+#'   Names of the elements of each `y`.
+#' @param tol Numeric.
+#'   Relative eigenvalue tolerance.
+#'
+#' @return Returns a list with elements
+#'   `y`, `v`,
+#'   and `adjusted`
+#'   (a logical vector, `TRUE` where `v` was replaced).
+#'
+#' @keywords internal
+#' @noRd
 .CheckEstimates <- function(y,
                             v,
-                            p,
                             ynames,
-                            ncores) {
-  len_ids <- length(y)
-  # nocov start
-  par <- FALSE
-  if (!is.null(ncores)) {
-    ncores <- as.integer(ncores)
-    if (len_ids <= ncores) {
-      ncores <- len_ids
-    }
-    if (ncores > 1) {
-      par <- TRUE
-    }
+                            tol = 1e-8) {
+  .NotPD <- function(x) {
+    ev <- eigen(
+      x = x,
+      symmetric = TRUE,
+      only.values = TRUE
+    )$values
+    min(ev) <= tol * max(abs(x = ev))
   }
-  if (len_ids == 1) {
-    par <- FALSE
-  }
-  foo <- function(x) {
-    if (
-      any(
-        eigen(
-          x = x,
-          symmetric = TRUE,
-          only.values = TRUE
-        )$values <= 1e-06
-      )
-    ) {
-      x <- as.matrix(
-        Matrix::nearPD(x)$mat
-      )
-    }
-    colnames(x) <- rownames(x) <- ynames
-    x
-  }
-  # nocov end
-  if (par) {
-    # nocov start
-    os_type <- Sys.info()["sysname"]
-    if (os_type == "Darwin") {
-      fork <- TRUE
-    } else if (os_type == "Linux") {
-      fork <- TRUE
-    } else {
-      fork <- FALSE
-    }
-    if (fork) {
-      y <- parallel::mclapply(
-        X = y,
-        FUN = function(x) {
-          names(x) <- ynames
-          x
-        },
-        mc.cores = ncores
-      )
-      v <- parallel::mclapply(
-        X = v,
-        FUN = foo,
-        mc.cores = ncores
-      )
-    } else {
-      cl <- parallel::makeCluster(ncores)
-      on.exit(
-        parallel::stopCluster(cl = cl),
-        add = TRUE
-      )
-      y <- parallel::parLapply(
-        cl = cl,
-        X = y,
-        fun = function(x) {
-          names(x) <- ynames
-          x
-        }
-      )
-      v <- parallel::parLapply(
-        cl = cl,
-        X = v,
-        fun = foo
-      )
-    }
-    # nocov end
-  } else {
-    y <- lapply(
-      X = y,
-      FUN = function(x) {
-        names(x) <- ynames
-        x
+  adjusted <- vapply(
+    X = v,
+    FUN = .NotPD,
+    FUN.VALUE = logical(length = 1)
+  )
+  v_names <- names(x = v)
+  v <- lapply(
+    X = seq_along(along.with = v),
+    FUN = function(i) {
+      x <- v[[i]]
+      if (adjusted[i]) {
+        x <- as.matrix(
+          x = Matrix::nearPD(x = x)$mat
+        )
       }
-    )
-    v <- lapply(
-      X = v,
-      FUN = foo
-    )
-  }
+      colnames(x = x) <- rownames(x = x) <- ynames
+      x
+    }
+  )
+  names(x = v) <- v_names
+  y <- lapply(
+    X = y,
+    FUN = function(x) {
+      names(x = x) <- ynames
+      x
+    }
+  )
+  names(x = adjusted) <- names(x = y)
   list(
     y = y,
-    v = v
+    v = v,
+    adjusted = adjusted
   )
 }

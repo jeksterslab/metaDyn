@@ -24,7 +24,7 @@
                            psi_d_values,
                            psi_l_free,
                            psi_l_values) {
-  if (is.null(alpha_values) && isFALSE(is.null(alpha_free))) {
+  if (is.null(x = alpha_values) && isFALSE(x = is.null(x = alpha_free))) {
     if (any(!c(alpha_free))) {
       stop(
         paste(
@@ -37,7 +37,7 @@
       )
     }
   }
-  if (is.null(mu_x_values) && isFALSE(is.null(mu_x_free))) {
+  if (is.null(x = mu_x_values) && isFALSE(x = is.null(x = mu_x_free))) {
     if (any(!c(mu_x_free))) {
       stop(
         paste(
@@ -50,7 +50,7 @@
       )
     }
   }
-  if (is.null(gamma_values) && isFALSE(is.null(gamma_free))) {
+  if (is.null(x = gamma_values) && isFALSE(x = is.null(x = gamma_free))) {
     if (any(!c(gamma_free))) {
       stop(
         paste(
@@ -63,7 +63,7 @@
       )
     }
   }
-  if (is.null(kappa_values) && isFALSE(is.null(kappa_free))) {
+  if (is.null(x = kappa_values) && isFALSE(x = is.null(x = kappa_free))) {
     if (any(!c(kappa_free))) {
       stop(
         paste(
@@ -76,7 +76,7 @@
       )
     }
   }
-  if (is.null(phi_values) && isFALSE(is.null(phi_free))) {
+  if (is.null(x = phi_values) && isFALSE(x = is.null(x = phi_free))) {
     if (any(!c(phi_free))) {
       stop(
         paste(
@@ -89,7 +89,7 @@
       )
     }
   }
-  if (is.null(omega_values) && isFALSE(is.null(omega_free))) {
+  if (is.null(x = omega_values) && isFALSE(x = is.null(x = omega_free))) {
     if (any(!c(omega_free))) {
       stop(
         paste(
@@ -102,7 +102,9 @@
       )
     }
   }
-  if (is.null(tau_sqr_d_values) && isFALSE(is.null(tau_sqr_d_free))) {
+  if (is.null(
+    x = tau_sqr_d_values
+  ) && isFALSE(x = is.null(x = tau_sqr_d_free))) {
     if (any(!c(tau_sqr_d_free))) {
       stop(
         paste(
@@ -115,8 +117,10 @@
       )
     }
   }
-  if (isFALSE(tau_sqr_diag)) {
-    if (is.null(tau_sqr_l_values) && isFALSE(is.null(tau_sqr_l_free))) {
+  if (isFALSE(x = tau_sqr_diag)) {
+    if (is.null(
+      x = tau_sqr_l_values
+    ) && isFALSE(x = is.null(x = tau_sqr_l_free))) {
       if (any(!c(tau_sqr_l_free))) {
         stop(
           paste(
@@ -130,7 +134,9 @@
       }
     }
   }
-  if (is.null(sigma_x_d_values) && isFALSE(is.null(sigma_x_d_free))) {
+  if (is.null(
+    x = sigma_x_d_values
+  ) && isFALSE(x = is.null(x = sigma_x_d_free))) {
     if (any(!c(sigma_x_d_free))) {
       stop(
         paste(
@@ -143,7 +149,9 @@
       )
     }
   }
-  if (is.null(sigma_x_l_values) && isFALSE(is.null(sigma_x_l_free))) {
+  if (is.null(
+    x = sigma_x_l_values
+  ) && isFALSE(x = is.null(x = sigma_x_l_free))) {
     if (any(!c(sigma_x_l_free))) {
       stop(
         paste(
@@ -156,7 +164,7 @@
       )
     }
   }
-  if (is.null(psi_d_values) && isFALSE(is.null(psi_d_free))) {
+  if (is.null(x = psi_d_values) && isFALSE(x = is.null(x = psi_d_free))) {
     if (any(!c(psi_d_free))) {
       stop(
         paste(
@@ -169,8 +177,8 @@
       )
     }
   }
-  if (isFALSE(psi_diag)) {
-    if (is.null(psi_l_values) && isFALSE(is.null(psi_l_free))) {
+  if (isFALSE(x = psi_diag)) {
+    if (is.null(x = psi_l_values) && isFALSE(x = is.null(x = psi_l_free))) {
       if (any(!c(psi_l_free))) {
         stop(
           paste(

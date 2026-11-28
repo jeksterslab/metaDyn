@@ -14,6 +14,14 @@
 #' @author Ivan Jacob Agaloos Pesigan
 #'
 #' @param object Output of the [fitVARMxID::FitVARMxID()] function.
+#' @param x An optional list.
+#'   Each element of the list is a numeric vector of covariates.
+#'   Either named by ID (the IDs in `object`),
+#'   or unnamed with one element per ID in `object`, in the same order.
+#'   Only the IDs used in Stage 2 are kept.
+#' @param z An optional list.
+#'   Each element of the list is a numeric vector of distal outcomes.
+#'   Named or ordered as `x`.
 #' @param drop Optional vector of unique IDs to drop.
 #' @param effects Logical.
 #'   If `effects = TRUE`,
@@ -197,15 +205,15 @@ MetaVARMx <- function(object,
                       ncores = NULL) {
   stopifnot(
     inherits(
-      object,
-      "varmxid"
+      x = object,
+      what = "varmxid"
     )
   )
   object <- .DropID(
     object = object,
     drop = drop
   )
-  y <- fitVARMxID:::coef.varmxid(
+  y <- stats::coef(
     object = object,
     mu = set_point,
     alpha = int_dyn,
@@ -215,7 +223,7 @@ MetaVARMx <- function(object,
     theta = cov_meas,
     ncores = ncores
   )
-  v <- fitVARMxID:::vcov.varmxid(
+  v <- stats::vcov(
     object = object,
     mu = set_point,
     alpha = int_dyn,
@@ -229,12 +237,16 @@ MetaVARMx <- function(object,
   out <- Meta(
     y = y,
     v = v,
-    x = x[
-      object$converged
-    ],
-    z = z[
-      object$converged
-    ],
+    x = .AlignID(
+      w = x,
+      object = object,
+      arg = "x"
+    ),
+    z = .AlignID(
+      w = z,
+      object = object,
+      arg = "z"
+    ),
     random = random,
     fixed_x = fixed_x,
     alpha_free = alpha_free,

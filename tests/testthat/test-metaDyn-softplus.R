@@ -4,62 +4,57 @@ lapply(
   FUN = function(i,
                  text) {
     message(text)
-    if (!identical(Sys.getenv("NOT_CRAN"), "true") && !interactive()) {
-      message("CRAN: tests skipped.")
-      # nolint start
-      return(invisible(NULL))
-      # nolint end
-    }
-    set.seed(42)
+    testthat::skip_on_cran()
+    set.seed(seed = 42)
     testthat::test_that(
-      paste(text, "uc_d softplus-transforms back to d"),
-      {
+      desc = paste(text, "uc_d softplus-transforms back to d"),
+      code = {
         testthat::skip_on_cran()
-        A <- matrix(rnorm(9), 3, 3)
-        X <- crossprod(A) + diag(1e-6, 3)
+        A <- matrix(data = stats::rnorm(n = 9), nrow = 3, ncol = 3)
+        X <- crossprod(x = A) + diag(x = 1e-6, nrow = 3)
         out <- metaDyn:::.MxHelperLDL(X)
         testthat::expect_equal(
-          metaDyn:::.MxHelperSoftplus(out$uc_d),
-          out$d,
+          object = metaDyn:::.MxHelperSoftplus(out$uc_d),
+          expected = out$d,
           tolerance = 1e-10
         )
       }
     )
     testthat::test_that(
-      paste(text, "Softplus and InvSoftplus are numerical inverses"),
-      {
+      desc = paste(text, "Softplus and InvSoftplus are numerical inverses"),
+      code = {
         testthat::skip_on_cran()
-        x <- rnorm(100)
+        x <- stats::rnorm(n = 100)
         y <- metaDyn:::.MxHelperSoftplus(x)
         x_rec <- metaDyn:::.MxHelperInvSoftplus(y)
         testthat::expect_equal(
-          x_rec,
-          x,
+          object = x_rec,
+          expected = x,
           tolerance = 1e-10
         )
       }
     )
     testthat::test_that(
-      paste(text, "Softplus output is strictly positive"),
-      {
+      desc = paste(text, "Softplus output is strictly positive"),
+      code = {
         testthat::skip_on_cran()
         x <- c(-50, -5, 0, 5, 50)
         y <- metaDyn:::.MxHelperSoftplus(x)
         testthat::expect_true(
-          all(y > 0)
+          object = all(y > 0)
         )
         testthat::expect_true(
-          all(is.finite(y))
+          object = all(is.finite(x = y))
         )
       }
     )
     testthat::test_that(
-      paste(text, "Expect error"),
-      {
+      desc = paste(text, "Expect error"),
+      code = {
         testthat::skip_on_cran()
         x <- c(-50, -5, 0, 5, 50)
         testthat::expect_error(
-          metaDyn:::.MxHelperInvSoftplus(x)
+          object = metaDyn:::.MxHelperInvSoftplus(x)
         )
       }
     )

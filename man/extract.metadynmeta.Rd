@@ -11,9 +11,13 @@
 \item{object}{an object of class \code{metadynmeta}.}
 
 \item{what}{Character string.
-What specific matrix to extract.
+What specific matrix to extract:
+one of
+\code{"alpha"}, \code{"beta"}, \code{"gamma"}, \code{"mu_x"}, \code{"sigma_x"},
+\code{"kappa"}, \code{"phi"}, \code{"omega"}, \code{"psi"}, \code{"tau_sqr"}, or \code{"i_sqr"}.
+Matrices not in the model are \code{NULL}.
 If \code{what = NULL},
-extract all available matrices.}
+extract all matrices.}
 }
 \value{
 Returns a list of estimates.

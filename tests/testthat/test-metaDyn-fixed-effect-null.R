@@ -8,14 +8,9 @@ lapply(
                  v_hat,
                  tol) {
     message(text)
-    set.seed(42)
-    if (!identical(Sys.getenv("NOT_CRAN"), "true") && !interactive()) {
-      message("CRAN: tests skipped.")
-      # nolint start
-      return(invisible(NULL))
-      # nolint end
-    }
-    if (identical(Sys.getenv("GITHUB_TEST"), "true")) {
+    set.seed(seed = 42)
+    testthat::skip_on_cran()
+    if (identical(x = Sys.getenv(x = "GITHUB_TEST"), y = "true")) {
       ci <- TRUE
       n <- 2000
       robust <- TRUE
@@ -27,14 +22,14 @@ lapply(
       tol <- 0.50
     }
     testthat::test_that(
-      text,
-      {
+      desc = text,
+      code = {
         testthat::skip_on_cran()
         v <- lapply(
-          X = seq_len(n),
+          X = seq_len(length.out = n),
           FUN = function(i) {
-            cov(
-              MASS::mvrnorm(
+            stats::cov(
+              x = MASS::mvrnorm(
                 n = 100,
                 mu = c(0, 0),
                 Sigma = v_hat
@@ -43,7 +38,7 @@ lapply(
           }
         )
         y <- lapply(
-          X = seq_len(n),
+          X = seq_len(length.out = n),
           FUN = function(i) {
             epsilon <- MASS::mvrnorm(
               n = 1,
@@ -63,22 +58,22 @@ lapply(
           seed = 42
         )
         if (ci) {
-          print(fit)
-          vcov(fit)
-          summary(fit)
-          print(summary(fit))
-          confint(fit)
-          extract(fit)
-          vcov(fit, robust = TRUE)
-          confint(fit, robust = TRUE, ci_type = "mc")
-          summary(fit, robust = TRUE, ci_type = "mc")
+          print(x = fit)
+          stats::vcov(object = fit)
+          summary(object = fit)
+          print(x = summary(object = fit))
+          stats::confint(object = fit)
+          extract(object = fit)
+          stats::vcov(object = fit, robust = TRUE)
+          stats::confint(object = fit, robust = TRUE, ci_type = "mc")
+          summary(object = fit, robust = TRUE, ci_type = "mc")
         }
-        coefs <- coef(fit)
-        vcovs <- vcov(fit)
+        coefs <- stats::coef(object = fit)
+        vcovs <- stats::vcov(object = fit)
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              round(
+              x = round(
                 x = coefs,
                 digits = 0
               ) - alpha
@@ -86,31 +81,31 @@ lapply(
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              round(
-                x = c(mxEval(alpha, fit$output)),
+              x = round(
+                x = c(OpenMx::mxEval(expression = alpha, model = fit$output)),
                 digits = 0
               ) - alpha
             ) <= tol
           )
         )
         testthat::expect_true(
-          all(
+          object = all(
             abs(
-              round(
+              x = round(
                 x = c(
-                  mxEval(v_hat, fit$output)
+                  OpenMx::mxEval(expression = v_hat, model = fit$output)
                 ),
                 digits = 1
               ) - c(
-                diag(v_hat)
+                diag(x = v_hat)
               )
             ) <= tol
           )
         )
         # benchmark with metaSEM
-        if (requireNamespace("metaSEM")) {
+        if (requireNamespace(package = "metaSEM")) {
           fit <- Meta(
             y = y,
             v = v,
@@ -118,10 +113,10 @@ lapply(
             fixed_x = TRUE,
             seed = 42
           )
-          coefs <- coef(fit)
-          summary_table <- summary(fit)
+          coefs <- stats::coef(object = fit)
+          summary_table <- summary(object = fit)
           y <- do.call(what = "rbind", args = y)
-          colnames(y) <- c("y1", "y2")
+          colnames(x = y) <- c("y1", "y2")
           v <- do.call(
             what = "rbind",
             args = lapply(
@@ -136,14 +131,14 @@ lapply(
               }
             )
           )
-          colnames(v) <- c("y1y1", "y2y1", "y2y2")
+          colnames(x = v) <- c("y1y1", "y2y1", "y2y2")
           data <- as.data.frame(
-            cbind(
+            x = cbind(
               y,
               v
             )
           )
-          metasem <- meta(
+          metasem <- metaSEM::meta(
             y = cbind(y1, y2),
             v = cbind(y1y1, y2y1, y2y2),
             data = data,
@@ -153,26 +148,28 @@ lapply(
               ncol = 2
             )
           )
-          coefs_metasem <- coef(metasem)
-          vcovs_metasem <- vcov(metasem)
+          coefs_metasem <- stats::coef(object = metasem)
+          vcovs_metasem <- stats::vcov(object = metasem)
           testthat::expect_true(
-            all(
+            object = all(
               abs(
-                coefs - coefs_metasem
+                x = coefs - coefs_metasem
               ) <= 0.001
             )
           )
           testthat::expect_true(
-            all(
+            object = all(
               abs(
-                c(mxEval(alpha, fit$output)) - coefs_metasem
+                x = c(
+                  OpenMx::mxEval(expression = alpha, model = fit$output)
+                ) - coefs_metasem
               ) <= 0.001
             )
           )
           testthat::expect_true(
-            all(
+            object = all(
               abs(
-                vcovs - vcovs_metasem
+                x = vcovs - vcovs_metasem
               ) <= 0.001
             )
           )
@@ -182,5 +179,5 @@ lapply(
   },
   text = "test-metaDyn-fixed-effect-null",
   alpha = rep(x = 0.50, times = 2),
-  v_hat = 0.10 * diag(2)
+  v_hat = 0.10 * diag(x = 2)
 )

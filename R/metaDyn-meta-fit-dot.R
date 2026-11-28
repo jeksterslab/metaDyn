@@ -67,8 +67,13 @@
                      max_attempts,
                      silent,
                      ncores) {
-  if (!is.null(seed)) {
-    set.seed(seed)
+  if (!is.null(x = seed)) {
+    old_seed <- .SeedSave()
+    on.exit(
+      expr = .SeedRestore(seed = old_seed),
+      add = TRUE
+    )
+    set.seed(seed = seed)
   }
 
   threads <- OpenMx::mxOption(
@@ -76,7 +81,7 @@
   )
 
   on.exit(
-    OpenMx::mxOption(
+    expr = OpenMx::mxOption(
       key = "Number of Threads",
       value = threads
     ),
@@ -84,8 +89,8 @@
   )
 
   # nocov start
-  if (!is.null(ncores)) {
-    ncores <- as.integer(ncores)
+  if (!is.null(x = ncores)) {
+    ncores <- as.integer(x = ncores)
 
     if (ncores > 1) {
       OpenMx::mxOption(
@@ -169,18 +174,28 @@
   # reaching it corresponds to effectively zero
   # between-unit heterogeneity.
   free_parameters <- OpenMx::omxGetParameters(
-    model
+    model = model
+  )
+
+  estimable <- .MetaCheckEstimable(
+    k = length(x = free_parameters),
+    n = n,
+    p = p,
+    m = m,
+    r = r,
+    random = random,
+    fixed_x = fixed_x
   )
 
   tau_sqr_d_labels <- grep(
     pattern = "^tau_sqr_d(_|$)",
-    x = names(free_parameters),
+    x = names(x = free_parameters),
     value = TRUE
   )
 
   allowed_bounds <- list(
     lower = tau_sqr_d_labels,
-    upper = character(0)
+    upper = character(length = 0)
   )
 
   model <- .MxHelperRun(
@@ -236,5 +251,23 @@
     )
   }
 
-  model
+  converged <- !.MxHelperNeedsRescue(
+    model = model,
+    grad_tol = 1e-2,
+    ok_codes = 0L,
+    require_finite_fit = TRUE,
+    hess_tol_abs = 1e-8,
+    hess_tol_rel = 1e-10,
+    check_condition = FALSE,
+    cond_max = 1e12,
+    abs_bnd_tol = 1e-6,
+    rel_bnd_tol = 1e-4,
+    allowed_bounds = allowed_bounds
+  )
+
+  list(
+    model = model,
+    converged = converged,
+    estimable = estimable
+  )
 }

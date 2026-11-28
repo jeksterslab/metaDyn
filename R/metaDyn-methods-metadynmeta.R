@@ -48,22 +48,22 @@ summary.metadynmeta <- function(object,
   stopifnot(
     ci_type %in% c("wald", "mc")
   )
-  if (is.null(alpha)) {
+  if (is.null(x = alpha)) {
     alpha <- object$args$alpha
   }
-  if (is.null(robust)) {
-    if (is.null(object$robust)) {
+  if (is.null(x = robust)) {
+    if (is.null(x = object$robust)) {
       robust <- FALSE
     } else {
       robust <- TRUE
     }
   }
   if (robust) {
-    if (is.null(object$robust)) {
+    if (is.null(x = object$robust)) {
       utils::capture.output(
         suppressMessages(
-          suppressWarnings(
-            sandwich <- OpenMx::imxRobustSE(
+          expr = suppressWarnings(
+            expr = sandwich <- OpenMx::imxRobustSE(
               model = object$output,
               details = TRUE
             )
@@ -79,7 +79,7 @@ summary.metadynmeta <- function(object,
   } else {
     type <- "normal"
   }
-  ci <- switch(ci_type,
+  ci <- switch(EXPR = ci_type,
     wald = .CIWaldMeta(
       object = object,
       alpha = alpha
@@ -96,19 +96,19 @@ summary.metadynmeta <- function(object,
     x = ci,
     digits = digits
   )
-  class(ci) <- c(
+  class(x = ci) <- c(
     "summary.metadynmeta",
-    class(ci)
+    class(x = ci)
   )
-  attr(ci, "fit") <- object
-  attr(ci, "alpha") <- alpha
-  attr(ci, "digits") <- digits
-  attr(ci, "type") <- type
-  attr(ci, "ci_type") <- ci_type
-  attr(ci, "nrep") <- nrep
-  attr(ci, "seed") <- seed
-  attr(ci, "code") <- code
-  attr(ci, "print_summary") <- print_summary
+  attr(x = ci, which = "fit") <- object
+  attr(x = ci, which = "alpha") <- alpha
+  attr(x = ci, which = "digits") <- digits
+  attr(x = ci, which = "type") <- type
+  attr(x = ci, which = "ci_type") <- ci_type
+  attr(x = ci, which = "nrep") <- nrep
+  attr(x = ci, which = "seed") <- seed
+  attr(x = ci, which = "code") <- code
+  attr(x = ci, which = "print_summary") <- print_summary
   ci
 }
 
@@ -138,7 +138,7 @@ print.summary.metadynmeta <- function(x,
     which = "code"
   )
   cat("Call:\n")
-  base::print(object$call)
+  base::print(x = object$call)
   cat(
     paste0(
       "\n",
@@ -187,8 +187,20 @@ print.summary.metadynmeta <- function(x,
       )
     )
   }
-  print(print_summary)
-  invisible(object)
+  print(x = print_summary)
+  notes <- .MetaNotes(object = object)
+  if (length(x = notes) > 0L) {
+    cat(
+      paste0(
+        "\n",
+        "Note: ",
+        notes,
+        collapse = ""
+      ),
+      "\n"
+    )
+  }
+  invisible(x = x)
 }
 
 #' Print Method for Object of Class `metadynmeta`
@@ -208,6 +220,7 @@ print.metadynmeta <- function(x,
                               robust = NULL,
                               nrep = 1000L,
                               seed = NULL,
+                              ncores = NULL,
                               digits = 4,
                               ...) {
   stopifnot(
@@ -221,9 +234,11 @@ print.metadynmeta <- function(x,
       robust = robust,
       nrep = nrep,
       seed = seed,
+      ncores = ncores,
       digits = digits
     )
   )
+  invisible(x = x)
 }
 
 #' Estimated Parameter Method for an Object of Class
@@ -240,7 +255,7 @@ print.metadynmeta <- function(x,
 #' @export
 coef.metadynmeta <- function(object,
                              ...) {
-  coef(object$output)
+  stats::coef(object = object$output)
 }
 
 #' Variance-Covariance Matrix Method for an Object of Class
@@ -259,19 +274,19 @@ coef.metadynmeta <- function(object,
 vcov.metadynmeta <- function(object,
                              robust = NULL,
                              ...) {
-  if (is.null(robust)) {
-    if (is.null(object$robust)) {
+  if (is.null(x = robust)) {
+    if (is.null(x = object$robust)) {
       robust <- FALSE
     } else {
       robust <- TRUE
     }
   }
   if (robust) {
-    if (is.null(object$robust)) {
+    if (is.null(x = object$robust)) {
       utils::capture.output(
         suppressMessages(
-          suppressWarnings(
-            sandwich <- OpenMx::imxRobustSE(
+          expr = suppressWarnings(
+            expr = sandwich <- OpenMx::imxRobustSE(
               model = object$output,
               details = TRUE
             )
@@ -312,24 +327,24 @@ confint.metadynmeta <- function(object,
                                 ncores = NULL,
                                 ...) {
   stopifnot(
-    length(level) == 1
+    length(x = level) == 1
   )
   stopifnot(
     ci_type %in% c("wald", "mc")
   )
-  if (is.null(robust)) {
-    if (is.null(object$robust)) {
+  if (is.null(x = robust)) {
+    if (is.null(x = object$robust)) {
       robust <- FALSE
     } else {
       robust <- TRUE
     }
   }
   if (robust) {
-    if (is.null(object$robust)) {
+    if (is.null(x = object$robust)) {
       utils::capture.output(
         suppressMessages(
-          suppressWarnings(
-            sandwich <- OpenMx::imxRobustSE(
+          expr = suppressWarnings(
+            expr = sandwich <- OpenMx::imxRobustSE(
               model = object$output,
               details = TRUE
             )
@@ -347,33 +362,41 @@ confint.metadynmeta <- function(object,
     wald = .CIWaldMeta(
       object = object,
       alpha = 1 - level
-    )[, 5:6, drop = FALSE],
+    ),
     mc = .CIMCMeta(
       object = object,
       alpha = 1 - level,
       nrep = nrep,
       seed = seed,
       ncores = ncores
-    )[, 4:5, drop = FALSE]
-  )
-  if (is.null(parm)) {
-    parameters <- rownames(
-      ci
     )
-    if (!is.null(parameters)) {
+  )
+  ci <- ci[
+    ,
+    paste0(
+      .ProbsofAlpha(alpha = 1 - level) * 100,
+      "%"
+    ),
+    drop = FALSE
+  ]
+  if (is.null(x = parm)) {
+    parameters <- rownames(
+      x = ci
+    )
+    if (!is.null(x = parameters)) {
       parm <- parameters
     } else {
-      parm <- seq_len(dim(ci)[1])
+      parm <- seq_len(length.out = dim(x = ci)[1])
     }
   }
   ci <- ci[parm, , drop = FALSE]
-  varnames <- colnames(ci)
+  varnames <- colnames(x = ci)
   varnames <- gsub(
     pattern = "%",
     replacement = " %",
     x = varnames
   )
-  colnames(ci) <- varnames
+  colnames(x = ci) <- varnames
   ci
 }
 
@@ -388,7 +411,7 @@ confint.metadynmeta <- function(object,
 #' @export
 extract <- function(object,
                     what) {
-  UseMethod("extract")
+  UseMethod(generic = "extract")
 }
 
 #' Extract Method for an Object of Class
@@ -400,9 +423,13 @@ extract <- function(object,
 #'
 #' @inheritParams summary.metadynmeta
 #' @param what Character string.
-#'   What specific matrix to extract.
+#'   What specific matrix to extract:
+#'   one of
+#'   `"alpha"`, `"beta"`, `"gamma"`, `"mu_x"`, `"sigma_x"`,
+#'   `"kappa"`, `"phi"`, `"omega"`, `"psi"`, `"tau_sqr"`, or `"i_sqr"`.
+#'   Matrices not in the model are `NULL`.
 #'   If `what = NULL`,
-#'   extract all available matrices.
+#'   extract all matrices.
 #'
 #' @keywords methods
 #' @export
@@ -410,27 +437,69 @@ extract <- function(object,
 extract.metadynmeta <- function(object,
                                 what = NULL) {
   out <- .MetaExtract(object = object)
-  if (!is.null(what)) {
-    stopifnot(
-      what %in% c(
-        "alpha",
-        "beta",
-        "gamma",
-        "mu_x",
-        "sigma_x",
-        "tau_sqr",
-        "tau_sqr_l",
-        "tau_sqr_d",
-        "i_sqr",
-        "kappa",
-        "phi",
-        "psi",
-        "psi_l",
-        "psi_d",
-        "omega"
+  if (!is.null(x = what)) {
+    if (
+      !is.character(x = what) ||
+        length(x = what) != 1L ||
+        !(what %in% names(x = out))
+    ) {
+      stop(
+        paste0(
+          "`what` must be one of: ",
+          paste(
+            paste0("\"", names(x = out), "\""),
+            collapse = ", "
+          ),
+          "."
+        ),
+        call. = FALSE
       )
-    )
+    }
     out <- out[[what]]
+  }
+  out
+}
+
+#' Convergence of a Fitted Meta-Analysis
+#'
+#' Returns whether the Stage 2 model in an object of class
+#' `metadynmeta` converged:
+#' an acceptable status code,
+#' a small gradient,
+#' a positive definite Hessian,
+#' and no parameter at a bound
+#' other than the lower bound of the heterogeneity variances.
+#'
+#' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @param object An object of class `metadynmeta`.
+#' @param prop Logical.
+#'   If `TRUE`, return the proportion (0 or 1 for a single fit),
+#'   as in the `varmxid` method.
+#' @param ... further arguments.
+#'
+#' @return Returns a logical value,
+#'   or a number if `prop = TRUE`.
+#'   `NA` for objects created with metaDyn 1.0.4 or earlier.
+#'
+#' @importFrom fitVARMxID converged
+#' @method converged metadynmeta
+#' @keywords methods
+#' @export
+converged.metadynmeta <- function(
+  # nolint: object_name_linter. Reason: S3.
+  object,
+  prop = FALSE,
+  ...
+) {
+  if (is.null(x = object$converged)) {
+    # objects from metaDyn 1.0.4 or earlier
+    out <- NA
+  } else {
+    out <- isTRUE(x = object$converged)
+  }
+  if (isTRUE(x = prop)) {
+    out <- mean(x = out)
   }
   out
 }

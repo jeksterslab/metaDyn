@@ -4,44 +4,39 @@ lapply(
   FUN = function(i,
                  text) {
     message(text)
-    if (!identical(Sys.getenv("NOT_CRAN"), "true") && !interactive()) {
-      message("CRAN: tests skipped.")
-      # nolint start
-      return(invisible(NULL))
-      # nolint end
-    }
-    set.seed(42)
+    testthat::skip_on_cran()
+    set.seed(seed = 42)
     testthat::test_that(
-      paste(text, "LDL reconstructs the input matrix"),
-      {
+      desc = paste(text, "LDL reconstructs the input matrix"),
+      code = {
         testthat::skip_on_cran()
         a <- matrix(
-          data = rnorm(16),
+          data = stats::rnorm(n = 16),
           nrow = 4,
           ncol = 4
         )
-        x <- crossprod(a) + diag(1e-6, 4)
+        x <- crossprod(x = a) + diag(x = 1e-6, nrow = 4)
         ldl <- metaDyn:::.MxHelperLDL(x)
         inv_ldl <- metaDyn:::.MxHelperInvLDL(s_l = ldl$s_l, uc_d = ldl$uc_d)
         testthat::expect_true(
-          max(abs(x - inv_ldl)) < 1e-8
+          object = max(abs(x = x - inv_ldl)) < 1e-8
         )
         testthat::expect_true(
-          all(
+          object = all(
             .SymofVech(.Vech(x), k = 4) == x
           )
         )
       }
     )
     testthat::test_that(
-      paste(text, "LDL diagonal entries are positive"),
-      {
+      desc = paste(text, "LDL diagonal entries are positive"),
+      code = {
         testthat::skip_on_cran()
-        a <- matrix(rnorm(25), 5, 5)
-        x <- crossprod(a) + diag(1e-6, 5)
+        a <- matrix(data = stats::rnorm(n = 25), nrow = 5, ncol = 5)
+        x <- crossprod(x = a) + diag(x = 1e-6, nrow = 5)
         out <- metaDyn:::.MxHelperLDL(x)
         testthat::expect_true(
-          all(out$d > 0)
+          object = all(out$d > 0)
         )
       }
     )

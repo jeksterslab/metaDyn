@@ -1,10 +1,55 @@
+#' Move Estimates off Their Bounds (Internal)
+#'
+#' Moves each estimate at an actionable bound (`.MxHelperAtBounds()`)
+#' inward by `mult` times the bound tolerance, without crossing
+#' the opposite bound. Other estimates are unchanged.
+#' No input checks: see [MxHelperNudgeOffBounds()].
+#'
+#' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @param x An OpenMx model (`MxModel`), usually fitted.
+#' @param abs_bnd_tol Positive number.
+#'   Absolute tolerance for an estimate at a bound.
+#' @param rel_bnd_tol Positive number.
+#'   Tolerance for an estimate at a bound, relative to the
+#'   larger of the absolute estimate, the absolute bound, and 1.
+#' @param mult Positive number.
+#'   Multiple of the bound tolerance by which an estimate
+#'   is moved inward.
+#' @param allowed_bounds List or `NULL`.
+#'   Parameters allowed to rest at a bound:
+#'   a list with the character vectors `lower` and `upper`
+#'   of parameter labels.
+#'   Their bound hits are reported but are not actionable.
+#'
+#' @return Returns the model with the new values.
+#'
+#' @examples
+#' set.seed(seed = 42)
+#' x <- data.frame(
+#'   y1 = rnorm(n = 50),
+#'   y2 = rnorm(n = 50)
+#' )
+#' fit <- .MxHelperQuiet(
+#'   expr = .MxHelperMuSigma(
+#'     x = x,
+#'     extraTries = 2
+#'   )
+#' )
+#' fit <- .MxHelperNudgeOffBounds(
+#'   x = fit
+#' )
+#'
+#' @family Bounds Functions
+#' @keywords mxHelper internal
+#' @noRd
 .MxHelperNudgeOffBounds <- function(x,
                                     abs_bnd_tol = 1e-6,
                                     rel_bnd_tol = 1e-4,
                                     mult = 10,
                                     allowed_bounds = NULL) {
-  pars <- OpenMx::omxGetParameters(x)
-  nm <- names(pars)
+  pars <- OpenMx::omxGetParameters(model = x)
+  nm <- names(x = pars)
 
   lb <- OpenMx::omxGetParameters(
     model = x,
@@ -30,18 +75,18 @@
   # Scale used for step sizes.
   # Replace non-finite scale with 1.
   sc_lb <- pmax(
-    abs(pars),
-    abs(lb),
+    abs(x = pars),
+    abs(x = lb),
     1
   )
-  sc_lb[!is.finite(sc_lb)] <- 1
+  sc_lb[!is.finite(x = sc_lb)] <- 1
 
   sc_ub <- pmax(
-    abs(pars),
-    abs(ub),
+    abs(x = pars),
+    abs(x = ub),
     1
   )
-  sc_ub[!is.finite(sc_ub)] <- 1
+  sc_ub[!is.finite(x = sc_ub)] <- 1
 
   # Step size that clears the tolerance band used by
   # .MxHelperAtBounds().
@@ -57,12 +102,12 @@
   inner_tol <- function(val,
                         bnd) {
     sc <- pmax(
-      abs(val),
-      abs(bnd),
+      abs(x = val),
+      abs(x = bnd),
       1
     )
 
-    sc[!is.finite(sc)] <- 1
+    sc[!is.finite(x = sc)] <- 1
 
     abs_bnd_tol + rel_bnd_tol * sc
   }
@@ -75,13 +120,13 @@
     )
   ) {
     idx <- which(
-      bd$actionable_lb
+      x = bd$actionable_lb
     )
 
     pars[idx] <- pars[idx] + step_lb[idx]
 
     finite_ub <- is.finite(
-      ub[idx]
+      x = ub[idx]
     )
 
     if (any(finite_ub)) {
@@ -105,13 +150,13 @@
     )
   ) {
     idx <- which(
-      bd$actionable_ub
+      x = bd$actionable_ub
     )
 
     pars[idx] <- pars[idx] - step_ub[idx]
 
     finite_lb <- is.finite(
-      lb[idx]
+      x = lb[idx]
     )
 
     if (any(finite_lb)) {

@@ -13,7 +13,7 @@
     what = "rbind",
     args = y
   )
-  colnames(y) <- ynames
+  colnames(x = y) <- ynames
   v <- do.call(
     what = "rbind",
     args = lapply(
@@ -21,7 +21,7 @@
       FUN = .Vech
     )
   )
-  colnames(v) <- vnames
+  colnames(x = v) <- vnames
   data <- cbind(
     y,
     v
@@ -31,7 +31,7 @@
       what = "rbind",
       args = x
     )
-    colnames(x) <- xnames
+    colnames(x = x) <- xnames
     data <- cbind(
       data,
       x
@@ -42,11 +42,11 @@
       what = "rbind",
       args = z
     )
-    colnames(z) <- znames
+    colnames(x = z) <- znames
     data <- cbind(
       z,
       data
     )
   }
-  as.data.frame(data)
+  as.data.frame(x = data)
 }

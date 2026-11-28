@@ -1,3 +1,62 @@
+#' A Sdiag OpenMx Matrix (Internal)
+#'
+#' Builds a `p` by `p` strictly lower triangular matrix as an OpenMx matrix of
+#' type
+#' `"Sdiag"`.
+#' With `vec = TRUE`, it also builds a column vector
+#' (`<name>_vec`) of the free elements, labelled with
+#' their bracket labels, so that they can be extracted
+#' as a vector.
+#' No input checks: see [MxHelperSdiagMxMatrix()].
+#'
+#' @author Ivan Jacob Agaloos Pesigan
+#'
+#' @param p Positive integer.
+#'   Number of rows and columns of the square matrix.
+#' @param free_val Logical vector or matrix, or `NULL`.
+#'   Which elements are free parameters.
+#'   A single value is recycled; `NULL` means all free.
+#' @param values Numeric vector or matrix, or `NULL`.
+#'   Starting values.
+#'   A single value is recycled; `NULL` means zeros.
+#' @param lbound_val Numeric vector or matrix, or `NULL`.
+#'   Lower bounds of the free elements.
+#'   A single value is recycled; `NULL` or `NA` means none.
+#' @param ubound_val Numeric vector or matrix, or `NULL`.
+#'   Upper bounds of the free elements.
+#'   A single value is recycled; `NULL` or `NA` means none.
+#' @param vec Logical.
+#'   If `TRUE`, also return the bracket labels of the free elements,
+#'   for a column vector of free parameters.
+#' @param row Character vector or `NULL`.
+#'   Row names of the matrix.
+#'   If `NULL`, `i_1`, ..., `i_m`.
+#' @param col Character vector or `NULL`.
+#'   Column names of the matrix.
+#'   If `NULL`, `j_1`, ..., `j_n`.
+#' @param name Character string.
+#'   Name of the matrix or algebra.
+#'
+#' @return Returns a named list of OpenMx matrices:
+#'   the matrix `name`, and with `vec = TRUE` and at least one
+#'   free element, the column vector `<name>_vec`.
+#'
+#' @examples
+#' .MxHelperSdiagMxMatrix(
+#'   p = 2,
+#'   free_val = NULL,
+#'   values = NULL,
+#'   lbound_val = NULL,
+#'   ubound_val = NULL,
+#'   vec = TRUE,
+#'   row = NULL,
+#'   col = NULL,
+#'   name = "beta"
+#' )
+#'
+#' @family Strictly Lower Triangular Matrix Functions
+#' @keywords mxHelper internal
+#' @noRd
 .MxHelperSdiagMxMatrix <- function(p,
                                    free_val,
                                    values,
@@ -16,16 +75,16 @@
     vec = vec,
     name = name
   )
-  if (is.null(row)) {
+  if (is.null(x = row)) {
     row <- paste0(
       "i_",
-      seq_len(p)
+      seq_len(length.out = p)
     )
   }
-  if (is.null(col)) {
+  if (is.null(x = col)) {
     col <- paste0(
       "j_",
-      seq_len(p)
+      seq_len(length.out = p)
     )
   }
   out <- list()
@@ -52,17 +111,17 @@
       nm = name
     )
   )
-  if (is.matrix(matrices$vec)) {
+  if (is.matrix(x = matrices$vec)) {
     vec <- unique(
-      c(
+      x = c(
         stats::na.omit(
-          c(
+          object = c(
             matrices$vec
           )
         )
       )
     )
-    p <- length(vec)
+    p <- length(x = vec)
     if (p > 0) {
       vec_free <- OpenMx::mxMatrix(
         type = "Full",

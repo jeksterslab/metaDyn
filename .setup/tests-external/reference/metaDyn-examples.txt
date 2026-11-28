@@ -1,0 +1,207 @@
+## ---- Meta
+Sim <- function(n,
+                random = TRUE,
+                covariate = FALSE,
+                distal = FALSE) {
+  p <- 2
+  alpha <- c(0.3, -0.2)
+  tau_sqr <- matrix(c(0.05, 0.01, 0.01, 0.04), nrow = 2)
+  if (!random) {
+    tau_sqr <- 0 * tau_sqr
+  }
+  chol_tau <- t(chol(tau_sqr + diag(1e-12, p)))
+  gamma <- matrix(c(0.2, 0.1), nrow = 2)
+  phi <- matrix(c(0.4, -0.3), nrow = 1)
+  v_hat <- matrix(c(0.02, 0.005, 0.005, 0.03), nrow = 2)
+  x <- y <- v <- z <- vector(mode = "list", length = n)
+  for (i in seq_len(n)) {
+    v[[i]] <- stats::cov(
+      matrix(data = stats::rnorm(n = 100 * p), ncol = p) %*% chol(v_hat)
+    )
+    x_i <- stats::rnorm(n = 1)
+    eta_i <- alpha + c(chol_tau %*% stats::rnorm(n = p))
+    if (covariate) {
+      eta_i <- eta_i + c(gamma %*% x_i)
+    }
+    y[[i]] <- eta_i + c(t(chol(v[[i]])) %*% stats::rnorm(n = p))
+    z_i <- 0.5 + c(phi %*% eta_i) + stats::rnorm(n = 1, sd = sqrt(0.3))
+    if (covariate) {
+      z_i <- z_i + 0.2 * x_i
+    }
+    x[[i]] <- x_i
+    z[[i]] <- z_i
+  }
+  list(
+    y = y,
+    v = v,
+    x = if (covariate) x else NULL,
+    z = if (distal) z else NULL
+  )
+}
+# fixed effect
+d <- Sim(n = 20, random = FALSE)
+fit <- Meta(y = d$y, v = d$v, random = FALSE, seed = 42, silent = TRUE, ncores = 1)
+print(fit)
+summary(fit)
+coef(fit)
+vcov(fit)
+converged(fit)
+confint(fit)
+extract(fit)
+extract(fit, what = "alpha")
+# random effects, full tau_sqr; Monte Carlo intervals
+d <- Sim(n = 20)
+fit <- Meta(y = d$y, v = d$v, seed = 42, silent = TRUE, ncores = 1)
+print(fit)
+summary(fit)
+summary(fit, ci_type = "mc", nrep = 200L, seed = 1, ncores = 1)
+summary(fit, alpha = 0.01)
+coef(fit)
+vcov(fit)
+vcov(fit, robust = TRUE)
+confint(fit)
+confint(fit, level = 0.90)
+confint(fit, ci_type = "mc", nrep = 200L, seed = 1, ncores = 1)
+confint(fit, ci_type = "mc", nrep = 200L, seed = 1, ncores = 2)
+extract(fit)
+converged(fit)
+# random effects, diagonal tau_sqr
+fit <- Meta(y = d$y, v = d$v, tau_sqr_diag = TRUE, seed = 42, silent = TRUE, ncores = 1)
+summary(fit)
+extract(fit)
+# robust standard errors
+fit <- Meta(y = d$y, v = d$v, robust = TRUE, seed = 42, silent = TRUE, ncores = 1)
+summary(fit)
+vcov(fit)
+confint(fit)
+# fixed covariate
+d <- Sim(n = 20, covariate = TRUE)
+fit <- Meta(y = d$y, v = d$v, x = d$x, seed = 42, silent = TRUE, ncores = 1)
+summary(fit)
+summary(fit, ci_type = "mc", nrep = 200L, seed = 1, ncores = 1)
+extract(fit)
+# stochastic covariate
+fit <- Meta(y = d$y, v = d$v, x = d$x, fixed_x = FALSE, seed = 42, silent = TRUE, ncores = 1)
+summary(fit)
+extract(fit)
+# distal outcome
+d <- Sim(n = 20, distal = TRUE)
+fit <- Meta(y = d$y, v = d$v, z = d$z, seed = 42, silent = TRUE, ncores = 1)
+summary(fit)
+summary(fit, ci_type = "mc", nrep = 200L, seed = 1, ncores = 1)
+extract(fit)
+# covariate and distal outcome, diagonal psi
+d <- Sim(n = 20, covariate = TRUE, distal = TRUE)
+fit <- Meta(y = d$y, v = d$v, x = d$x, z = d$z, psi_diag = TRUE, seed = 42, silent = TRUE, ncores = 1)
+summary(fit)
+summary(fit, ci_type = "mc", nrep = 200L, seed = 1, ncores = 1)
+extract(fit)
+converged(fit)
+## ---- MetaVARMx
+p <- 2
+sim <- simStateSpace::SimSSMVARFixed(
+  n = 8,
+  time = 100,
+  mu0 = rep(x = 0, times = p),
+  sigma0_l = diag(p),
+  alpha = rep(x = 0, times = p),
+  beta = 0.3 * diag(p),
+  psi_l = diag(p)
+)
+stage1 <- suppressMessages(
+  fitVARMxID::FitVARMxID(
+    data = as.data.frame(sim),
+    observed = paste0("y", seq_len(p)),
+    id = "id",
+    center = TRUE,
+    seed = 42,
+    silent = TRUE,
+    ncores = 1
+  )
+)
+ids <- names(stage1$converged)
+fit <- MetaVARMx(
+  object = stage1,
+  random = FALSE,
+  effects = TRUE,
+  set_point = TRUE,
+  int_meas = FALSE,
+  int_dyn = FALSE,
+  cov_meas = FALSE,
+  cov_dyn = FALSE,
+  seed = 42,
+  silent = TRUE,
+  ncores = 1
+)
+print(fit)
+summary(fit)
+summary(fit, ci_type = "mc", nrep = 200L, seed = 1, ncores = 1)
+coef(fit)
+vcov(fit)
+confint(fit)
+extract(fit, what = "alpha")
+converged(fit)
+fit <- MetaVARMx(
+  object = stage1,
+  effects = TRUE,
+  set_point = FALSE,
+  int_meas = FALSE,
+  int_dyn = FALSE,
+  cov_meas = FALSE,
+  cov_dyn = FALSE,
+  robust_v = TRUE,
+  drop = ids[1],
+  seed = 42,
+  silent = TRUE,
+  ncores = 1
+)
+summary(fit)
+x <- stats::setNames(as.list(seq_along(ids) / 10), ids)
+z <- stats::setNames(as.list(rev(seq_along(ids)) / 10), ids)
+fit <- MetaVARMx(
+  object = stage1,
+  x = rev(x),
+  z = z,
+  random = FALSE,
+  effects = TRUE,
+  set_point = FALSE,
+  int_meas = FALSE,
+  int_dyn = FALSE,
+  cov_meas = FALSE,
+  cov_dyn = FALSE,
+  seed = 42,
+  silent = TRUE,
+  ncores = 1
+)
+summary(fit)
+extract(fit)
+## ---- converged
+p <- 2
+sim <- simStateSpace::SimSSMVARFixed(
+  n = 4,
+  time = 60,
+  mu0 = rep(x = 0, times = p),
+  sigma0_l = diag(p),
+  alpha = rep(x = 0, times = p),
+  beta = 0.3 * diag(p),
+  psi_l = diag(p)
+)
+stage1 <- suppressMessages(
+  fitVARMxID::FitVARMxID(
+    data = as.data.frame(sim),
+    observed = paste0("y", seq_len(p)),
+    id = "id",
+    center = TRUE,
+    seed = 42,
+    silent = TRUE,
+    ncores = 1
+  )
+)
+converged(stage1)
+converged(stage1, prop = TRUE)
+## ---- extract
+y <- lapply(X = 1:10, FUN = function(i) stats::rnorm(n = 2, mean = c(0.3, -0.2), sd = 0.2))
+v <- lapply(X = 1:10, FUN = function(i) diag(c(0.02, 0.03)))
+fit <- Meta(y = y, v = v, random = FALSE, seed = 42, silent = TRUE, ncores = 1)
+extract(fit)
+extract(fit, what = "alpha")

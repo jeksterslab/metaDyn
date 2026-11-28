@@ -1,6 +1,6 @@
 Package: metaDyn
 Title: Multivariate Meta-Analysis of Dynamic Model Estimates
-Version: 1.0.4
+Version: 1.0.4.9002
 Authors@R: 
     person(given = "Ivan Jacob Agaloos",
            family = "Pesigan",
@@ -30,4 +30,4 @@ Suggests:
     MASS,
     metaSEM,
     expm
-Config/roxygen2/version: 8.1.0
+Config/roxygen2/version: 8.1.1.9000

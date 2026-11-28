@@ -1,23 +1,23 @@
 .AverageWithinUnivariate <- function(v,
                                      n) {
   sum_v_inv <- colSums(
-    do.call(
+    x = do.call(
       what = "rbind",
       args = lapply(
         X = v,
         FUN = function(i) {
-          1 / diag(i)
+          1 / diag(x = i)
         }
       )
     )
   )
   sum_v_sqr_inv <- colSums(
-    do.call(
+    x = do.call(
       what = "rbind",
       args = lapply(
         X = v,
         FUN = function(i) {
-          1 / diag(i)^2
+          1 / diag(x = i)^2
         }
       )
     )

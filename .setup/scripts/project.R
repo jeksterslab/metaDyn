@@ -17,6 +17,8 @@
 
 project <- "metaDyn"
 
+type <- "cran"
+
 rproject_ver <- NULL
 
 pkg_cran <- c(
@@ -47,3 +49,7 @@ license <- "mit"
 git_user <- "jeksterslab"
 git_email <- "learn.jeksterslab@gmail.com"
 r_email <- "r.jeksterslab@gmail.com"
+
+ai <- list(
+  type = c("package", "cran")
+)
