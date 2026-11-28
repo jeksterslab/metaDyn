@@ -7,7 +7,7 @@ in which between-person outcomes are regressed on between-person
 covariates and the meta-analyzed parameters/effect sizes. This function
 uses the estimated coefficients and sampling variance-covariance matrix
 from each individual fitted using the
-[`fitVARMxID::FitVARMxID()`](https://github.com/jeksterslab/fitVARMxID/reference/FitVARMxID.html)
+[`fitVARMxID::FitVARMxID()`](https://jeksterslab.github.io/fitVARMxID//reference/FitVARMxID.html)
 function.
 
 ## Usage
@@ -94,7 +94,7 @@ MetaVARMx(
 - object:
 
   Output of the
-  [`fitVARMxID::FitVARMxID()`](https://github.com/jeksterslab/fitVARMxID/reference/FitVARMxID.html)
+  [`fitVARMxID::FitVARMxID()`](https://jeksterslab.github.io/fitVARMxID//reference/FitVARMxID.html)
   function.
 
 - x:
@@ -474,7 +474,7 @@ following elements:
   small gradient, a positive definite Hessian, and no parameter at a
   bound (other than the lower bound of the heterogeneity variances). See
   also
-  [`fitVARMxID::converged()`](https://github.com/jeksterslab/fitVARMxID/reference/converged.html).
+  [`fitVARMxID::converged()`](https://jeksterslab.github.io/fitVARMxID//reference/converged.html).
 
 - v_adjusted:
 

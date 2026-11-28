@@ -5,4 +5,4 @@ to see their documentation.
 
 - fitVARMxID:
 
-  [`converged()`](https://github.com/jeksterslab/fitVARMxID/reference/converged.html)
+  [`converged()`](https://jeksterslab.github.io/fitVARMxID//reference/converged.html)

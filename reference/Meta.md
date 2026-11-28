@@ -419,7 +419,7 @@ following elements:
   small gradient, a positive definite Hessian, and no parameter at a
   bound (other than the lower bound of the heterogeneity variances). See
   also
-  [`fitVARMxID::converged()`](https://github.com/jeksterslab/fitVARMxID/reference/converged.html).
+  [`fitVARMxID::converged()`](https://jeksterslab.github.io/fitVARMxID//reference/converged.html).
 
 - v_adjusted:
 

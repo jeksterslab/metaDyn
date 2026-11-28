@@ -244,7 +244,7 @@ The `FitVARMxID` function fits a VAR model on each individual $`i`$.
 > for parallel processing.
 
 \
-`fit`` ``<-`` `[`FitVARMxID`](https://github.com/jeksterslab/fitVARMxID/reference/FitVARMxID.html)`(`\
+`fit`` ``<-`` `[`FitVARMxID`](https://jeksterslab.github.io/fitVARMxID//reference/FitVARMxID.html)`(`\
 `  data ``=`` ``data``,`\
 `  observed ``=`` `[`c`](https://rdrr.io/r/base/c.html)`(``"y1"``, ``"y2"``)``,`\
 `  id ``=`` ``"id"``,`\

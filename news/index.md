@@ -11,7 +11,7 @@
   now return `converged` (whether the Stage 2 model converged) and
   `v_adjusted` (which sampling covariance matrices were replaced using
   [`Matrix::nearPD()`](https://rdrr.io/pkg/Matrix/man/nearPD.html)).
-  [`converged()`](https://github.com/jeksterslab/fitVARMxID/reference/converged.html)
+  [`converged()`](https://jeksterslab.github.io/fitVARMxID//reference/converged.html)
   (re-exported from `fitVARMxID`) has a method for `metadynmeta`
   objects; [`print()`](https://rdrr.io/r/base/print.html) and
   [`summary()`](https://rdrr.io/r/base/summary.html) add a note when the
