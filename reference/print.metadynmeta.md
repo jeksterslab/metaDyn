@@ -13,6 +13,7 @@ print(
   robust = NULL,
   nrep = 1000L,
   seed = NULL,
+  ncores = NULL,
   digits = 4,
   ...
 )
@@ -26,8 +27,8 @@ print(
 
 - alpha:
 
-  Numeric vector. Significance level \\\alpha\\. If `NULL`, the function
-  will check `object` for `alpha` used in model fitting.
+  Numeric vector. Significance level \\(\alpha\\). If `NULL`, the
+  function will check `object` for `alpha` used in model fitting.
 
 - ci_type:
 
@@ -47,6 +48,10 @@ print(
 - seed:
 
   Random seed for `ci_type = "mc"`.
+
+- ncores:
+
+  Positive integer. Number of cores to use for `ci_type = "mc"`.
 
 - digits:
 

@@ -135,7 +135,7 @@ Meta(
 - tau_sqr_d_free:
 
   Logical vector indicating free/fixed status of the elements of
-  `tau_sqr_d`. If `NULL`, all element of `tau_sqr_d` are free.
+  `tau_sqr_d`. If `NULL`, all elements of `tau_sqr_d` are free.
 
 - tau_sqr_d_values:
 
@@ -192,7 +192,7 @@ Meta(
 - sigma_x_d_free:
 
   Logical vector indicating free/fixed status of the elements of
-  `sigma_x_d`. If `NULL`, all element of `sigma_x_d` are free.
+  `sigma_x_d`. If `NULL`, all elements of `sigma_x_d` are free.
 
 - sigma_x_d_values:
 
@@ -212,7 +212,7 @@ Meta(
 - sigma_x_l_free:
 
   Logical matrix indicating which strictly-lower-triangular elements of
-  `sigma_x_l` are free. Ignored if `sigma_x_diag = TRUE`.
+  `sigma_x_l` are free.
 
 - sigma_x_l_values:
 
@@ -304,7 +304,7 @@ Meta(
 - psi_d_free:
 
   Logical vector indicating free/fixed status of the elements of
-  `psi_d`. If `NULL`, all element of `psi_d` are free.
+  `psi_d`. If `NULL`, all elements of `psi_d` are free.
 
 - psi_d_values:
 
@@ -343,10 +343,12 @@ Meta(
 
 - check_estimates:
 
-  Logical. Check elements of `v` for positive definiteness. If the test
-  fails, the function generates a near positive definite matrix to
-  replace the original using
-  [`Matrix::nearPD()`](https://rdrr.io/pkg/Matrix/man/nearPD.html).
+  Logical. Check elements of `v` for positive definiteness. An element
+  fails the test if its smallest eigenvalue is at most `1e-8` times its
+  largest absolute eigenvalue. If the test fails, the function generates
+  a near positive definite matrix to replace the original using
+  [`Matrix::nearPD()`](https://rdrr.io/pkg/Matrix/man/nearPD.html). The
+  elements replaced are reported in `v_adjusted`.
 
 - robust:
 
@@ -355,11 +357,12 @@ Meta(
 
 - alpha:
 
-  NUmeric. Alpha for test of significance and confidence intervals.
+  Numeric. Alpha for test of significance and confidence intervals.
 
 - seed:
 
-  Random seed for reproducibility.
+  Random seed for reproducibility. The random number state of the
+  session is restored on exit.
 
 - tries_explore:
 
@@ -410,6 +413,40 @@ following elements:
   [`OpenMx::imxRobustSE()`](https://rdrr.io/pkg/OpenMx/man/imxRobustSE.html)
   with argument `details = TRUE` if `robust = TRUE`.
 
+- converged:
+
+  Logical. `TRUE` if the final fit has an acceptable status code, a
+  small gradient, a positive definite Hessian, and no parameter at a
+  bound (other than the lower bound of the heterogeneity variances). See
+  also
+  [`fitVARMxID::converged()`](https://github.com/jeksterslab/fitVARMxID/reference/converged.html).
+
+- v_adjusted:
+
+  Logical vector. `TRUE` for each element of `v` replaced with
+  [`Matrix::nearPD()`](https://rdrr.io/pkg/Matrix/man/nearPD.html) (see
+  `check_estimates`).
+
+- parameters:
+
+  List. `k` (free parameters), `n` (units), `d` (observed values per
+  unit), `estimable` (logical), and `reasons`. `estimable` is `FALSE`,
+  with a warning, when `k > n * d`, or when a random-effects model has
+  `n <= p + m` (`p` elements of `y_i`, `m` covariates).
+
+- tau_sqr_boundary:
+
+  List or `NULL` (fixed-effect models). `eigen_min` (the smallest
+  eigenvalue of the estimated `tau_sqr`), `near_singular`
+  (`eigen_min < 1e-8`), and `near_zero` (variances at most `1e-6`). Wald
+  intervals are not valid tests of a zero variance.
+
+- admissible:
+
+  Logical. `TRUE` when every parameter estimate, and every estimate,
+  standard error, and limit of the Wald intervals, is finite. It does
+  not depend on `converged`.
+
 ## References
 
 Cheung, M. W.-L. (2015). *Meta-analysis: A structural equation modeling
@@ -425,7 +462,7 @@ modeling. *Psychometrika*, *81*(2), 535–549.
 ## See also
 
 Other Meta-Analysis of VAR Functions:
-[`MetaVARMx()`](https://github.com/jeksterslab/metaDyn/reference/MetaVARMx.md)
+[`MetaVARMx()`](https://jeksterslab.github.io/metaDyn/reference/MetaVARMx.md)
 
 ## Author
 
@@ -515,6 +552,8 @@ if (requireNamespace("simStateSpace")) {
 #> 
 #> Solution found
 #> 
+
+
 #> 
 #>  Solution found!  Final fit=-822.06094 (started at 367.82482)  (1 attempt(s): 1 valid, 0 errors)
 #>  Start values from best fit:
@@ -528,6 +567,8 @@ if (requireNamespace("simStateSpace")) {
 #> 
 #> Solution found
 #> 
+
+
 #> 
 #>  Solution found!  Final fit=-834.03595 (started at 367.84346)  (1 attempt(s): 1 valid, 0 errors)
 #>  Start values from best fit:
@@ -541,6 +582,8 @@ if (requireNamespace("simStateSpace")) {
 #> 
 #> Solution found
 #> 
+
+
 #> 
 #>  Solution found!  Final fit=-808.55001 (started at 367.87017)  (1 attempt(s): 1 valid, 0 errors)
 #>  Start values from best fit:
@@ -554,6 +597,8 @@ if (requireNamespace("simStateSpace")) {
 #> 
 #> Solution found
 #> 
+
+
 #> 
 #>  Solution found!  Final fit=-845.33941 (started at 367.80199)  (1 attempt(s): 1 valid, 0 errors)
 #>  Start values from best fit:
@@ -567,6 +612,8 @@ if (requireNamespace("simStateSpace")) {
 #> 
 #> Solution found
 #> 
+
+
 #> 
 #>  Solution found!  Final fit=-832.35455 (started at 367.7976)  (1 attempt(s): 1 valid, 0 errors)
 #>  Start values from best fit:
@@ -580,6 +627,8 @@ if (requireNamespace("simStateSpace")) {
 #> 
 #> Solution found
 #> 
+
+
 #> 
 #>  Solution found!  Final fit=-93.184957 (started at -91.256471)  (1 attempt(s): 1 valid, 0 errors)
 #>  Start values from best fit:

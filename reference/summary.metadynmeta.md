@@ -27,8 +27,8 @@ summary(
 
 - alpha:
 
-  Numeric vector. Significance level \\\alpha\\. If `NULL`, the function
-  will check `object` for `alpha` used in model fitting.
+  Numeric vector. Significance level \\(\alpha\\). If `NULL`, the
+  function will check `object` for `alpha` used in model fitting.
 
 - ci_type:
 

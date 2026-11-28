@@ -17,8 +17,10 @@ extract(object, what = NULL)
 
 - what:
 
-  Character string. What specific matrix to extract. If `what = NULL`,
-  extract all available matrices.
+  Character string. What specific matrix to extract: one of `"alpha"`,
+  `"beta"`, `"gamma"`, `"mu_x"`, `"sigma_x"`, `"kappa"`, `"phi"`,
+  `"omega"`, `"psi"`, `"tau_sqr"`, or `"i_sqr"`. Matrices not in the
+  model are `NULL`. If `what = NULL`, extract all matrices.
 
 ## Value
 
