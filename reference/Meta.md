@@ -421,6 +421,14 @@ following elements:
   also
   [`fitVARMxID::converged()`](https://jeksterslab.github.io/fitVARMxID//reference/converged.html).
 
+- criterion:
+
+  Character. The test that accepted the final fit when `converged`:
+  `"gradient"` (largest absolute gradient below `1e-2`) or `"newton"`
+  (Newton decrement `g' H^{-1} g` below `1e-4`, with `g` the gradient
+  and `H` the Hessian; it does not depend on the scale of the
+  parameters). `NA` when the fit did not converge.
+
 - v_adjusted:
 
   Logical vector. `TRUE` for each element of `v` replaced with
@@ -543,96 +551,21 @@ if (requireNamespace("simStateSpace")) {
   extract(stage2, what = "alpha")
 }
 #> Loading required namespace: simStateSpace
-#> Running DTVAR_ID1 with 9 parameters
-#> 
-#> Beginning initial fit attempt
-#> Running DTVAR_ID1 with 9 parameters
-#> 
-#>  Lowest minimum so far:  -822.060942313193
-#> 
-#> Solution found
-#> 
-
-
-#> 
-#>  Solution found!  Final fit=-822.06094 (started at 367.82482)  (1 attempt(s): 1 valid, 0 errors)
-#>  Start values from best fit:
-#> 0.331612745243841,-0.0197631400065759,0.0270181292624815,0.539260086092713,0.0057946951525851,0.007106199232002,0.0623713422440293,-6.91195717901486,-6.98806630902827
-#> Running DTVAR_ID2 with 9 parameters
-#> 
-#> Beginning initial fit attempt
-#> Running DTVAR_ID2 with 9 parameters
-#> 
-#>  Lowest minimum so far:  -834.035953636412
-#> 
-#> Solution found
-#> 
-
-
-#> 
-#>  Solution found!  Final fit=-834.03595 (started at 367.84346)  (1 attempt(s): 1 valid, 0 errors)
-#>  Start values from best fit:
-#> 0.546679030340841,-0.0201020488638611,-0.0487574618599386,0.297450290600703,-0.00284153166188121,-0.0199122101192943,0.176134255014816,-7.14253861726531,-6.87719884724769
-#> Running DTVAR_ID3 with 9 parameters
-#> 
-#> Beginning initial fit attempt
-#> Running DTVAR_ID3 with 9 parameters
-#> 
-#>  Lowest minimum so far:  -808.550007472268
-#> 
-#> Solution found
-#> 
-
-
-#> 
-#>  Solution found!  Final fit=-808.55001 (started at 367.87017)  (1 attempt(s): 1 valid, 0 errors)
-#>  Start values from best fit:
-#> 0.528105561142997,-0.332501283495961,0.0108536161301484,0.361419705300276,-0.00426229999671594,-0.00173173484843314,-0.21387789357269,-6.9657202697529,-6.80024208411447
-#> Running DTVAR_ID4 with 9 parameters
-#> 
-#> Beginning initial fit attempt
-#> Running DTVAR_ID4 with 9 parameters
-#> 
-#>  Lowest minimum so far:  -845.339407101868
-#> 
-#> Solution found
-#> 
-
-
-#> 
-#>  Solution found!  Final fit=-845.33941 (started at 367.80199)  (1 attempt(s): 1 valid, 0 errors)
-#>  Start values from best fit:
-#> 0.160844162100514,-0.121824766994102,-0.0298919550660853,0.481815653357755,-0.0130955259827441,0.00326100822229185,0.00601848006477796,-7.23151794331632,-6.89984913049538
-#> Running DTVAR_ID5 with 9 parameters
-#> 
-#> Beginning initial fit attempt
-#> Running DTVAR_ID5 with 9 parameters
-#> 
-#>  Lowest minimum so far:  -832.354548096018
-#> 
-#> Solution found
-#> 
-
-
-#> 
-#>  Solution found!  Final fit=-832.35455 (started at 367.7976)  (1 attempt(s): 1 valid, 0 errors)
-#>  Start values from best fit:
-#> 0.299055985152669,0.0348621727088368,-0.0801687055865619,0.465890390856868,-0.00111115045695215,0.00331563195705935,-0.166419668597626,-6.91180267781828,-7.08999323366805
 #> Running Model with 6 parameters
 #> 
 #> Beginning initial fit attempt
 #> Running Model with 6 parameters
 #> 
-#>  Lowest minimum so far:  -93.184957280109
+#>  Lowest minimum so far:  -93.1846467730568
 #> 
 #> Solution found
 #> 
 
 
 #> 
-#>  Solution found!  Final fit=-93.184957 (started at -91.256471)  (1 attempt(s): 1 valid, 0 errors)
+#>  Solution found!  Final fit=-93.184647 (started at -91.256094)  (1 attempt(s): 1 valid, 0 errors)
 #>  Start values from best fit:
-#> -0.00428470046284236,-0.00406757081116166,0.386594914967842,-0.0851794164286438,-0.0234341474339058,0.444138933642437
+#> -0.00428453127341606,-0.00406772269541612,0.386598527727372,-0.085179100658033,-0.023434938447897,0.444139157781534
 #> Call:
 #> Meta(y = y, v = v, random = FALSE)
 #> 
@@ -646,18 +579,18 @@ if (requireNamespace("simStateSpace")) {
 #> Normal
 #> 
 #>                est     se       z      p    2.5%   97.5%
-#> alpha[1,1] -0.0043 0.0020 -2.1572 0.0310 -0.0082 -0.0004
+#> alpha[1,1] -0.0043 0.0020 -2.1571 0.0310 -0.0082 -0.0004
 #> alpha[2,1] -0.0041 0.0025 -1.6581 0.0973 -0.0089  0.0007
-#> alpha[3,1]  0.3866 0.0404  9.5726 0.0000  0.3074  0.4657
+#> alpha[3,1]  0.3866 0.0404  9.5727 0.0000  0.3074  0.4658
 #> alpha[4,1] -0.0852 0.0426 -2.0016 0.0453 -0.1686 -0.0018
-#> alpha[5,1] -0.0234 0.0366 -0.6403 0.5220 -0.0952  0.0483
+#> alpha[5,1] -0.0234 0.0366 -0.6403 0.5219 -0.0952  0.0483
 #> alpha[6,1]  0.4441 0.0389 11.4250 0.0000  0.3679  0.5203
 #>           alpha
-#> y1 -0.004284700
-#> y2 -0.004067571
-#> y3  0.386594915
-#> y4 -0.085179416
-#> y5 -0.023434147
-#> y6  0.444138934
+#> y1 -0.004284531
+#> y2 -0.004067723
+#> y3  0.386598528
+#> y4 -0.085179101
+#> y5 -0.023434938
+#> y6  0.444139158
 # }
 ```

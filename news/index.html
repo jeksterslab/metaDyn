@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">metaDyn</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.4.9002</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.5</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -34,6 +34,18 @@
       <small>Source: <a href="https://github.com/jeksterslab/metaDyn/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="1.0.5" id="metadyn-105">metaDyn 1.0.5<a class="anchor" aria-label="anchor" href="#metadyn-105"></a></h2>
+<div class="section level3">
+<h3 id="patch-1-0-5">Patch<a class="anchor" aria-label="anchor" href="#patch-1-0-5"></a></h3>
+<ul><li>Requires fitVARMxID 1.0.7 (boundary solutions, <code>nd_tol</code>, and the OpenMx check), installed from GitHub (<code>Remotes: jeksterslab/fitVARMxID@v1.0.8</code>) until it is on CRAN. The tag keeps fitVARMxID 1.1.0, whose new argument names metaDyn 1.0.5 does not use yet, from being installed.</li>
+<li>
+<code><a href="../reference/Meta.html">Meta()</a></code>, <code><a href="../reference/MetaVARMx.html">MetaVARMx()</a></code>, and the <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code>, <code><a href="https://rdrr.io/r/stats/confint.html" class="external-link">confint()</a></code>, and <code><a href="../reference/extract.html">extract()</a></code> methods stop with a clear message when OpenMx is loaded but not attached (for example, <code><a href="../reference/Meta.html">metaDyn::Meta()</a></code> without <code><a href="https://github.com/jeksterslab/metaDyn" class="external-link">library(metaDyn)</a></code>): OpenMx evaluates the covariance algebras (<code><a href="https://rdrr.io/pkg/OpenMx/man/mxAlgebra.html" class="external-link">mxRobustLog()</a></code>) from the search path, so the Wald and Monte Carlo intervals failed with <code>could not find function "mxRobustLog"</code>.</li>
+<li>The convergence check of <code><a href="../reference/Meta.html">Meta()</a></code> and <code><a href="../reference/MetaVARMx.html">MetaVARMx()</a></code> also accepts a fit whose largest absolute gradient is above <code>1e-2</code> when the improvement in <code>-2LL</code> that a Newton step would still make is below <code>1e-4</code> (mxHelper 0.0.4). Fits with a heterogeneity variance near zero no longer go through needless rescue passes and are no longer flagged as not converged at the optimum.</li>
+<li>
+<code><a href="../reference/Meta.html">Meta()</a></code> and <code><a href="../reference/MetaVARMx.html">MetaVARMx()</a></code> return <code>criterion</code>: the test that accepted the fit (<code>"gradient"</code> or <code>"newton"</code>), <code>NA</code> when the fit did not converge.</li>
+</ul></div>
+</div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="1.0.4.9002" id="metadyn-1049002">metaDyn 1.0.4.9002<a class="anchor" aria-label="anchor" href="#metadyn-1049002"></a></h2>
 <div class="section level3">
