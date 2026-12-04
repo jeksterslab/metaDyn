@@ -13,7 +13,11 @@ lapply(
           object = metaDyn:::.MxHelperIsGoodFit(.TestNormalModel())
         )
         testthat::expect_false(
-          object = metaDyn:::.MxHelperIsGoodFit(fit, grad_tol = 0)
+          object = metaDyn:::.MxHelperIsGoodFit(
+            x = fit,
+            grad_tol = 0,
+            nd_tol = NULL
+          )
         )
         testthat::expect_false(
           object = metaDyn:::.MxHelperIsGoodFit(fit, ok_codes = 1L)

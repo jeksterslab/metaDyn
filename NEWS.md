@@ -1,3 +1,30 @@
+# metaDyn 1.0.5
+
+## Patch
+
+* Requires fitVARMxID 1.0.7 (boundary solutions, `nd_tol`,
+  and the OpenMx check),
+  installed from GitHub (`Remotes: jeksterslab/fitVARMxID@v1.0.8`)
+  until it is on CRAN. The tag keeps fitVARMxID 1.1.0, whose new
+  argument names metaDyn 1.0.5 does not use yet, from being installed.
+* `Meta()`, `MetaVARMx()`, and the `summary()`, `confint()`, and
+  `extract()` methods stop with a clear message
+  when OpenMx is loaded but not attached
+  (for example, `metaDyn::Meta()` without `library(metaDyn)`):
+  OpenMx evaluates the covariance algebras (`mxRobustLog()`)
+  from the search path, so the Wald and Monte Carlo intervals
+  failed with `could not find function "mxRobustLog"`.
+* The convergence check of `Meta()` and `MetaVARMx()` also accepts a fit
+  whose largest absolute gradient is above `1e-2`
+  when the improvement in `-2LL` that a Newton step would still make
+  is below `1e-4` (mxHelper 0.0.4).
+  Fits with a heterogeneity variance near zero
+  no longer go through needless rescue passes
+  and are no longer flagged as not converged at the optimum.
+* `Meta()` and `MetaVARMx()` return `criterion`:
+  the test that accepted the fit (`"gradient"` or `"newton"`),
+  `NA` when the fit did not converge.
+
 # metaDyn 1.0.4.9002
 
 ## Patch

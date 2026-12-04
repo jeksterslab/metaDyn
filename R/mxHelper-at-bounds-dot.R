@@ -7,7 +7,7 @@
 #' 1 \right)}.
 #' A hit is actionable unless the parameter is listed in
 #' `allowed_bounds` for that side.
-#' No input checks: see [MxHelperAtBounds()].
+#' No input checks: see `MxHelperAtBounds()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'

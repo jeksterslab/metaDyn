@@ -3,7 +3,7 @@
 #' Reads the OpenMx status code of a fitted model.
 #' Stops with an error when the model has no single status code,
 #' and warns, with the status details, when the code is not 0.
-#' No input checks: see [MxHelperStatusCode()].
+#' No input checks: see `MxHelperStatusCode()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'

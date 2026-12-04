@@ -7,7 +7,7 @@
 #' (`<name>_vech`), and a column vector of the free elements
 #' (`<name>_vec`).
 #' With `d_equal = TRUE`, the free diagonal elements are equal.
-#' No input checks: see [MxHelperSigmaDiagFromLDLMxMatrix()].
+#' No input checks: see `MxHelperSigmaDiagFromLDLMxMatrix()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'

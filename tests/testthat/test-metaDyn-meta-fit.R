@@ -63,7 +63,7 @@ lapply(
         )
         testthat::expect_equal(
           object = names(x = out),
-          expected = c("model", "converged", "estimable")
+          expected = c("model", "converged", "criterion", "estimable")
         )
         testthat::expect_s4_class(object = out$model, class = "MxModel")
         testthat::expect_true(object = out$converged)

@@ -11,7 +11,7 @@
 #' This function builds that algebra, with a softplus written
 #' in OpenMx algebra and \eqn{10^{-8}} added to the diagonal
 #' of \eqn{\boldsymbol{D}}.
-#' No input checks: see [MxHelperSigmaFromLDLSoftplusAlgebra()].
+#' No input checks: see `MxHelperSigmaFromLDLSoftplusAlgebra()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'

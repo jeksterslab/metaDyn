@@ -7,7 +7,7 @@
 #' diagonal, and returns the parts in the form that
 #' `.MxHelperSigmaFromLDLMxMatrix()` takes as starting values.
 #' A zero on the diagonal of `x` is replaced by `epsilon` first.
-#' No input checks: see [MxHelperLDL()].
+#' No input checks: see `MxHelperLDL()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'

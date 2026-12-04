@@ -203,6 +203,7 @@ MetaVARMx <- function(object,
                       max_attempts = 10,
                       silent = FALSE,
                       ncores = NULL) {
+  .CheckOpenMx()
   stopifnot(
     inherits(
       x = object,

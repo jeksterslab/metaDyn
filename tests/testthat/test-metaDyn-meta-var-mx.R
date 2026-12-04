@@ -52,6 +52,10 @@ lapply(
         }
         fit <- .Fit()
         testthat::expect_equal(object = fit$fun, expected = "MetaVARMx")
+        testthat::expect_identical(
+          object = is.na(x = fit$criterion),
+          expected = !fit$converged
+        )
         y <- stats::coef(
           object = stage1,
           mu = FALSE, alpha = FALSE, beta = TRUE,

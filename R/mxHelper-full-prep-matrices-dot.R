@@ -3,7 +3,7 @@
 #' Builds the free elements, values, labels, and bounds of an `m` by `n` matrix
 #' for `OpenMx::mxMatrix()`.
 #' Labels and bounds of fixed elements are set to `NA`.
-#' No input checks: see [MxHelperFullPrepMatrices()].
+#' No input checks: see `MxHelperFullPrepMatrices()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'

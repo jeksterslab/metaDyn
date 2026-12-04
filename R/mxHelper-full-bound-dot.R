@@ -2,7 +2,7 @@
 #'
 #' Builds the lower or the upper bounds of an `m` by `n` matrix
 #' from `NULL`, a single value, a vector, or a matrix.
-#' No input checks: see [MxHelperFullBound()].
+#' No input checks: see `MxHelperFullBound()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
