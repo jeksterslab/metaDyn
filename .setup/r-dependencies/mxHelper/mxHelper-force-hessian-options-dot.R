@@ -2,7 +2,7 @@
 #'
 #' Sets the OpenMx options `Calculate Hessian` and `Hessian` of
 #' the model to `"Yes"`, so that a fit computes the Hessian.
-#' No input checks: see [MxHelperForceHessianOptions()].
+#' No input checks: see `MxHelperForceHessianOptions()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'

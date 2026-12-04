@@ -2,7 +2,7 @@
 #'
 #' Builds the starting values of an `m` by `n` matrix
 #' from `NULL`, a single value, a vector, or a matrix.
-#' No input checks: see [MxHelperFullValues()].
+#' No input checks: see `MxHelperFullValues()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'

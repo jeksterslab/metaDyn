@@ -2,7 +2,7 @@
 #'
 #' Builds which elements of an `m` by `n` matrix are free parameters
 #' from `NULL`, a single value, a vector, or a matrix.
-#' No input checks: see [MxHelperFullFree()].
+#' No input checks: see `MxHelperFullFree()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'

@@ -8,7 +8,7 @@
 #' the inverse of `.MxHelperLDL()`.
 #' Elements of `s_l` on or above the diagonal are ignored.
 #' The result is symmetrized.
-#' No input checks: see [MxHelperInvLDL()].
+#' No input checks: see `MxHelperInvLDL()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'

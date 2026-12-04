@@ -1,13 +1,14 @@
 ## ---- test-benchmark-metaDyn-golden
-# The current build against the metaDyn 1.0.4.9001 outputs
-# (golden-metaDyn-1.0.4.9001-small.Rds): ten designs, n = 30, Wald and
-# Monte Carlo (nrep = 200) intervals. A refactor must keep the numbers.
+# The current build against the metaDyn 1.0.4.9003 outputs
+# (golden-metaDyn-1.0.4.9003-small.Rds, OpenMx 2.23.1): ten designs,
+# n = 30, Wald and Monte Carlo (nrep = 200) intervals.
+# A refactor must keep the numbers.
 # distal_stochastic does not converge (a flat ridge in psi):
 # only its flag and -2LL are compared.
 # The 1.0.4 outputs (golden-metaDyn-1.0.4-small.Rds) stay as a
 # reference: -2LL and estimates of the converged designs to 1e-4
 # (the mxHelper of 1.0.4.9001 moves some SEs by about 1e-5).
-# METADYN_GOLDEN_WRITE=TRUE writes the 1.0.4.9001 file instead.
+# METADYN_GOLDEN_WRITE=TRUE writes the 1.0.4.9003 file instead.
 lapply(
   X = 1,
   FUN = function(i,
@@ -234,5 +235,5 @@ lapply(
   text = "test-benchmark-metaDyn-golden",
   tol = 1e-6,
   tol_ref = 1e-4,
-  version = "1.0.4.9001"
+  version = "1.0.4.9003"
 )

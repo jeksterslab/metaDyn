@@ -3,7 +3,7 @@
 #' Evaluates `expr` and drops its printed output and messages.
 #' `OpenMx::mxTryHard()` prints its progress and result even with
 #' `silent = TRUE`; this removes both. Warnings are kept.
-#' No input checks: see [MxHelperQuiet()].
+#' No input checks: see `MxHelperQuiet()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'

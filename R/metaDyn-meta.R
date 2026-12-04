@@ -205,6 +205,13 @@
 #'         and no parameter at a bound
 #'         (other than the lower bound of the heterogeneity variances).
 #'         See also [fitVARMxID::converged()].}
+#'     \item{criterion}{Character.
+#'         The test that accepted the final fit when `converged`:
+#'         `"gradient"` (largest absolute gradient below `1e-2`)
+#'         or `"newton"` (Newton decrement `g' H^{-1} g` below `1e-4`,
+#'         with `g` the gradient and `H` the Hessian;
+#'         it does not depend on the scale of the parameters).
+#'         `NA` when the fit did not converge.}
 #'     \item{v_adjusted}{Logical vector.
 #'         `TRUE` for each element of `v`
 #'         replaced with [Matrix::nearPD()]
@@ -388,6 +395,7 @@ Meta <- function(y,
                  max_attempts = 10,
                  silent = FALSE,
                  ncores = NULL) {
+  .CheckOpenMx()
   p <- .CheckMetaInput(
     y = y,
     v = v,
@@ -633,6 +641,7 @@ Meta <- function(y,
     output = output,
     robust = sandwich,
     converged = fit$converged,
+    criterion = fit$criterion,
     v_adjusted = v_adjusted,
     parameters = fit$estimable,
     tau_sqr_boundary = .MetaBoundary(

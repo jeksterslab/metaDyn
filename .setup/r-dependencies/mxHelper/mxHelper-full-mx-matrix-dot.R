@@ -6,7 +6,7 @@
 #' (`<name>_vec`) of the free elements, labelled with
 #' their bracket labels, so that they can be extracted
 #' as a vector.
-#' No input checks: see [MxHelperFullMxMatrix()].
+#' No input checks: see `MxHelperFullMxMatrix()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'

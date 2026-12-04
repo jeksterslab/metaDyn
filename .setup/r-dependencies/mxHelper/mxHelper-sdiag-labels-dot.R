@@ -3,7 +3,7 @@
 #' Builds the parameter labels of a `p` by `p` strictly lower triangular matrix
 #' from the name of the matrix and the row and column indices.
 #' The diagonal and the upper triangle have no labels.
-#' No input checks: see [MxHelperSdiagLabels()].
+#' No input checks: see `MxHelperSdiagLabels()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'

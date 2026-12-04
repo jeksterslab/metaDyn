@@ -15,7 +15,7 @@
 #' \eqn{\boldsymbol{\Sigma}} (`name`), its half-vectorization
 #' (`<name>_vech`), and a column vector of the free elements
 #' (`<name>_vec`).
-#' No input checks: see [MxHelperSigmaFromLDLMxMatrix()].
+#' No input checks: see `MxHelperSigmaFromLDLMxMatrix()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'

@@ -6,7 +6,7 @@
 #' \eqn{x + \log \left( 1 - \exp \left( - x \right) \right)}
 #' to avoid overflow.
 #' Stops with an error when an element is not positive.
-#' No input checks: see [MxHelperInvSoftplus()].
+#' No input checks: see `MxHelperInvSoftplus()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'

@@ -42,6 +42,7 @@ summary.metadynmeta <- function(object,
                                 ncores = NULL,
                                 digits = 4,
                                 ...) {
+  .CheckOpenMx()
   code <- .CheckStatusCode(
     model = object$output
   )
@@ -326,6 +327,7 @@ confint.metadynmeta <- function(object,
                                 seed = NULL,
                                 ncores = NULL,
                                 ...) {
+  .CheckOpenMx()
   stopifnot(
     length(x = level) == 1
   )
@@ -436,6 +438,7 @@ extract <- function(object,
 #' @method extract metadynmeta
 extract.metadynmeta <- function(object,
                                 what = NULL) {
+  .CheckOpenMx()
   out <- .MetaExtract(object = object)
   if (!is.null(x = what)) {
     if (

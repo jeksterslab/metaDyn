@@ -3,7 +3,7 @@
 #' Moves each estimate at an actionable bound (`.MxHelperAtBounds()`)
 #' inward by `mult` times the bound tolerance, without crossing
 #' the opposite bound. Other estimates are unchanged.
-#' No input checks: see [MxHelperNudgeOffBounds()].
+#' No input checks: see `MxHelperNudgeOffBounds()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'

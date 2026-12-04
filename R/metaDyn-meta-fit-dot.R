@@ -67,6 +67,9 @@
                      max_attempts,
                      silent,
                      ncores) {
+  grad_tol <- 1e-2
+  nd_tol <- 1e-4
+
   if (!is.null(x = seed)) {
     old_seed <- .SeedSave()
     on.exit(
@@ -200,7 +203,8 @@
 
   model <- .MxHelperRun(
     model = model,
-    grad_tol = 1e-2,
+    grad_tol = grad_tol,
+    nd_tol = nd_tol,
     ok_codes = 0L,
     require_finite_fit = TRUE,
     hess_tol_abs = 1e-8,
@@ -213,7 +217,8 @@
   if (
     .MxHelperNeedsRescue(
       model = model,
-      grad_tol = 1e-2,
+      grad_tol = grad_tol,
+      nd_tol = nd_tol,
       ok_codes = 0L,
       require_finite_fit = TRUE,
       hess_tol_abs = 1e-8,
@@ -230,7 +235,8 @@
       tries_explore = tries_explore,
       tries_local = tries_local,
       max_attempts = max_attempts,
-      grad_tol = 1e-2,
+      grad_tol = grad_tol,
+      nd_tol = nd_tol,
       hess_tol_abs = 1e-8,
       hess_tol_rel = 1e-10,
       check_condition = FALSE,
@@ -253,7 +259,8 @@
 
   converged <- !.MxHelperNeedsRescue(
     model = model,
-    grad_tol = 1e-2,
+    grad_tol = grad_tol,
+    nd_tol = nd_tol,
     ok_codes = 0L,
     require_finite_fit = TRUE,
     hess_tol_abs = 1e-8,
@@ -268,6 +275,12 @@
   list(
     model = model,
     converged = converged,
+    criterion = .MetaCriterion(
+      model = model,
+      converged = converged,
+      grad_tol = grad_tol,
+      nd_tol = nd_tol
+    ),
     estimable = estimable
   )
 }

@@ -15,7 +15,7 @@
 #' Candidates are ranked by the criteria they meet, then by the
 #' fit value; when the criteria are not met, the best candidate
 #' is returned with a warning.
-#' No input checks: see [MxHelperEnsureGoodHessian()].
+#' No input checks: see `MxHelperEnsureGoodHessian()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
@@ -29,6 +29,11 @@
 #'   Largest number of rescue attempts.
 #' @param grad_tol Positive number.
 #'   Largest absolute gradient of a good fit.
+#' @param nd_tol Non-negative number or `NULL`.
+#'   Largest Newton decrement of a good fit: a fit that fails
+#'   `grad_tol` is still good when `g' H^{-1} g < nd_tol`, with `g`
+#'   the gradient and `H` the Hessian (positive definite) of the fit.
+#'   `NULL` or `0` switches this test off.
 #' @param hess_tol_abs Positive number.
 #'   Absolute tolerance on the smallest eigenvalue
 #'   of the Hessian.
@@ -106,6 +111,7 @@
                                        tries_local = 100,
                                        max_attempts = 10,
                                        grad_tol = 1e-2,
+                                       nd_tol = 1e-4,
                                        hess_tol_abs = 1e-8,
                                        hess_tol_rel = 1e-10,
                                        check_condition = TRUE,
@@ -218,6 +224,7 @@
           .MxHelperIsGoodFit(
             x = x,
             grad_tol = grad_tol,
+            nd_tol = nd_tol,
             ok_codes = ok_codes,
             require_finite_fit = require_finite_fit
           ),

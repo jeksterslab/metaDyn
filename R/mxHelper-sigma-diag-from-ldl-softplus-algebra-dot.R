@@ -4,7 +4,7 @@
 #' Builds the OpenMx algebra of a diagonal covariance matrix
 #' whose diagonal is the softplus of the column vector `column`,
 #' plus \eqn{10^{-8}}, so that it stays positive.
-#' No input checks: see [MxHelperSigmaDiagFromLDLSoftplusAlgebra()].
+#' No input checks: see `MxHelperSigmaDiagFromLDLSoftplusAlgebra()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'

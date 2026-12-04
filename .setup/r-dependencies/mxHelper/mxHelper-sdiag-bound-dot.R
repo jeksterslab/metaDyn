@@ -4,7 +4,7 @@
 #' triangular matrix
 #' from `NULL`, a single value, a vector, or a matrix.
 #' The diagonal and the upper triangle have no bounds.
-#' No input checks: see [MxHelperSdiagBound()].
+#' No input checks: see `MxHelperSdiagBound()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'

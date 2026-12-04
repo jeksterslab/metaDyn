@@ -6,7 +6,7 @@
 #' With `protect_lb_zero = TRUE`, a lower bound of zero is kept.
 #' When the new bounds of a parameter cross, they are set around
 #' their midpoint. Stops with an error unless `factor > 1`.
-#' No input checks: see [MxHelperRelaxBoundsAtBounds()].
+#' No input checks: see `MxHelperRelaxBoundsAtBounds()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'

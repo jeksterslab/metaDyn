@@ -385,6 +385,13 @@ a small gradient, a positive definite Hessian,
 and no parameter at a bound
 (other than the lower bound of the heterogeneity variances).
 See also \code{\link[fitVARMxID:converged]{fitVARMxID::converged()}}.}
+\item{criterion}{Character.
+The test that accepted the final fit when \code{converged}:
+\code{"gradient"} (largest absolute gradient below \code{1e-2})
+or \code{"newton"} (Newton decrement \verb{g' H^\{-1\} g} below \code{1e-4},
+with \code{g} the gradient and \code{H} the Hessian;
+it does not depend on the scale of the parameters).
+\code{NA} when the fit did not converge.}
 \item{v_adjusted}{Logical vector.
 \code{TRUE} for each element of \code{v}
 replaced with \code{\link[Matrix:nearPD]{Matrix::nearPD()}}

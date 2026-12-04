@@ -13,7 +13,7 @@ lapply(
           object = names(x = fit),
           expected = c(
             "call", "args", "fun", "output", "robust",
-            "converged", "v_adjusted", "parameters",
+            "converged", "criterion", "v_adjusted", "parameters",
             "tau_sqr_boundary", "admissible"
           )
         )
@@ -21,6 +21,9 @@ lapply(
         testthat::expect_s4_class(object = fit$output, class = "MxModel")
         testthat::expect_null(object = fit$robust)
         testthat::expect_true(object = fit$converged)
+        testthat::expect_true(
+          object = fit$criterion %in% c("gradient", "newton")
+        )
         testthat::expect_equal(
           object = fit$v_adjusted,
           expected = rep(x = FALSE, 30)

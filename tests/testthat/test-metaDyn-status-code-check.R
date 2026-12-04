@@ -1,4 +1,4 @@
-## ---- test-metaDyn-check-status-code
+## ---- test-metaDyn-status-code-check
 lapply(
   X = 1,
   FUN = function(i,
@@ -33,5 +33,5 @@ lapply(
       }
     )
   },
-  text = "test-metaDyn-check-status-code"
+  text = "test-metaDyn-status-code-check"
 )

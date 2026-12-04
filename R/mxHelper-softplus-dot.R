@@ -6,7 +6,7 @@
 #' \eqn{\left( x + \left| x \right| \right) / 2 +
 #' \log \left( 1 + \exp \left( - \left| x \right| \right)
 #' \right)}.
-#' No input checks: see [MxHelperSoftplus()].
+#' No input checks: see `MxHelperSoftplus()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'

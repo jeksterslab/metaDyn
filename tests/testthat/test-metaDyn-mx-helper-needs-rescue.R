@@ -13,7 +13,11 @@ lapply(
         fit <- .TestNormalFit()
         testthat::expect_false(object = metaDyn:::.MxHelperNeedsRescue(fit))
         testthat::expect_true(
-          object = metaDyn:::.MxHelperNeedsRescue(fit, grad_tol = 0)
+          object = metaDyn:::.MxHelperNeedsRescue(
+            model = fit,
+            grad_tol = 0,
+            nd_tol = NULL
+          )
         )
         bad <- fit
         bad@output$hessian <- -fit@output$hessian

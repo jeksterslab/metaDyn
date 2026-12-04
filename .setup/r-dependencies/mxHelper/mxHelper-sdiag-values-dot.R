@@ -4,7 +4,7 @@
 #' from `NULL`, a single value, a vector, or a matrix.
 #' The diagonal and the upper triangle are set to
 #' the value of a fixed element.
-#' No input checks: see [MxHelperSdiagValues()].
+#' No input checks: see `MxHelperSdiagValues()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'

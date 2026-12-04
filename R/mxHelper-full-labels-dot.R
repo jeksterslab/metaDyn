@@ -2,7 +2,7 @@
 #'
 #' Builds the parameter labels of an `m` by `n` matrix
 #' from the name of the matrix and the row and column indices.
-#' No input checks: see [MxHelperFullLabels()].
+#' No input checks: see `MxHelperFullLabels()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'

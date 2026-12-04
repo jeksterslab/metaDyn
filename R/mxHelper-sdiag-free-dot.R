@@ -4,7 +4,7 @@
 #' free parameters
 #' from `NULL`, a single value, a vector, or a matrix.
 #' The diagonal and the upper triangle are never free.
-#' No input checks: see [MxHelperSdiagFree()].
+#' No input checks: see `MxHelperSdiagFree()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'

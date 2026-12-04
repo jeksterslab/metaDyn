@@ -1,4 +1,4 @@
-.PHONY: all release build clean cleanall cleanpkg cleanproj cleanpush cleantinytex bib libcheck libformat bibrproject clone coverage data dependencies readme docs dotfiles aiglobal secretscan verify status spec log fixup upload sizecheck template tree conform public ai manifest install latex lint local localforce pdf pkg pkgdown project push quarto style tinytex tinytexforce vignettes upgrade
+.PHONY: all release build clean cleanall cleanpkg cleanproj cleanpush cleantinytex bib libcheck libformat bibrproject clone coverage data dependencies readme docs dotfiles aiglobal secretscan verify status spec log fixup upload sizecheck template tree conform public ai manifest install latex latexclean lint local localforce pdf pkg pkgdown project push quarto style tinytex tikz tinytexforce vignettes upgrade
 
 push: build docs latex coverage cleanpush
 
@@ -32,9 +32,9 @@ tree:
 conform:
 	@echo "\n\nChecking the project against the standard...\n\n"
 	@if [ "$(FIX)" = "TRUE" ]; then \
-	Rscript -e "rProject::ConformFix(\"${PWD}\", reference = if (nzchar(\"$(REFERENCE)\")) \"$(REFERENCE)\", topic = \"$(or ${TOPIC},conform)\", remove = TRUE, lint = $(or ${LINT},FALSE), tests = $(or ${TESTS},FALSE))"; \
+	Rscript -e "rProject::ConformFix(\"${PWD}\", reference = if (nzchar(\"$(REFERENCE)\")) \"$(REFERENCE)\", topic = \"$(or ${TOPIC},conform)\", remove = TRUE, lint = $(if $(filter TRUE,${LINT}),TRUE,FALSE), tests = $(if $(filter TRUE,${TESTS}),TRUE,FALSE))"; \
 	else \
-	Rscript -e "rProject::Conform(\"${PWD}\", reference = if (nzchar(\"$(REFERENCE)\")) \"$(REFERENCE)\", remote = $(or ${REMOTE},FALSE), lint = $(or ${LINT},FALSE), tests = $(or ${TESTS},FALSE))"; \
+	Rscript -e "rProject::Conform(\"${PWD}\", reference = if (nzchar(\"$(REFERENCE)\")) \"$(REFERENCE)\", remote = $(if $(filter TRUE,${REMOTE}),TRUE,FALSE), lint = $(if $(filter TRUE,${LINT}),TRUE,FALSE), tests = $(if $(filter TRUE,${TESTS}),TRUE,FALSE))"; \
 	fi
 
 pkg:
@@ -135,7 +135,7 @@ linked:
 verify:
 	@echo "\n\nVerifying the Overleaf push...\n\n"
 	@bash .setup/scripts/verify.sh || echo "\n\nWARNING: .verify was not updated (no SSH here). Run bash .setup/scripts/verify.sh on the host, then make verify again.\n\n"
-	@Rscript -e "rProject::Verify(\"${PWD}\", record = $(or ${RECORD},FALSE))"
+	@Rscript -e "rProject::Verify(\"${PWD}\", record = $(if $(filter TRUE,${RECORD}),TRUE,FALSE))"
 
 status:
 	@echo "\n\nReporting the private and public repositories...\n\n"
@@ -150,7 +150,7 @@ spec:
 # make log TOPIC=<topic> UPDATE=TRUE refreshes the file lists
 log:
 	@echo "\n\nWriting the change-set log...\n\n"
-	@Rscript -e "rProject::Log(\"${PWD}\", topic = \"${TOPIC}\", summary = \"${SUMMARY}\", update = $(or ${UPDATE},FALSE))"
+	@Rscript -e "rProject::Log(\"${PWD}\", topic = \"${TOPIC}\", summary = \"${SUMMARY}\", update = $(if $(filter TRUE,${UPDATE}),TRUE,FALSE))"
 
 # make fixup TOPIC=<topic> SUMMARY="<first line of the fix-up's commit message>"
 # adds a fix-up section, a pending Pushes row, and a pending index row to the topic's log
@@ -161,7 +161,7 @@ fixup:
 # make upload TOPIC=<topic> [FIXUP=TRUE] builds the upload folder from the log's lists
 upload:
 	@echo "\n\nBuilding the upload folder...\n\n"
-	@Rscript -e "rProject::Upload(\"${PWD}\", topic = \"${TOPIC}\", fixup = $(or ${FIXUP},FALSE))"
+	@Rscript -e "rProject::Upload(\"${PWD}\", topic = \"${TOPIC}\", fixup = $(if $(filter TRUE,${FIXUP}),TRUE,FALSE))"
 
 # project AI instructions: AGENTS.md, CLAUDE.md, .github/copilot-instructions.md
 ai:
@@ -181,7 +181,11 @@ dependencies:
 	@echo "\n\nBuilding dependencies...\n\n"
 	@Rscript -e "rProject::Dependencies(\"${PWD}\")"
 
-vignettes:
+tikz:
+	@echo "\n\nCompiling TikZ figures...\n\n"
+	@Rscript -e "rProject::LatexTikzCompile(\"${PWD}\")"
+
+vignettes: tikz
 	@echo "\n\nInitial build...\n\n"
 	@Rscript -e "rProject::Build(\"${PWD}\")"
 	@Rscript -e "rProject::DataAnalysis(\"${PWD}\")"
@@ -203,6 +207,13 @@ latex:
 pdf:
 	@echo "\n\nCompiling latex...\n\n"
 	@Rscript -e "rProject::LatexMake(\"${PWD}\", clean = TRUE)"
+
+# make latexclean FILE=<stem>: a folder per document with tracked changes, in
+# .setup/latex/clean/ (private): the .tex with the changes accepted, its
+# figures and styles, the cited references, the PDF, and the tracked PDF
+latexclean:
+	@echo "\n\nWriting the clean LaTeX copies...\n\n"
+	@Rscript -e "rProject::LatexClean(\"${PWD}\", file = if (nzchar(\"$(FILE)\")) \"$(FILE)\")"
 
 pkgdown:
 	@echo "\n\nBuilding pkgdown website...\n\n"

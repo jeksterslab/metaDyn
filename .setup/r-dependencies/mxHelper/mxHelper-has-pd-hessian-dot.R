@@ -7,7 +7,7 @@
 #' With `check_condition = TRUE`, its condition number must also
 #' be at most `cond_max`. A missing Hessian counts as not
 #' positive definite.
-#' No input checks: see [MxHelperHasPdHessian()].
+#' No input checks: see `MxHelperHasPdHessian()`.
 #'
 #' @author Ivan Jacob Agaloos Pesigan
 #'
