@@ -596,6 +596,21 @@ if (requireNamespace("simStateSpace")) {
   confint(stage2)
   extract(stage2, what = "alpha")
 }
+#> Warning: Deprecated arguments (fitVARMxID 1.1.0; removed in the next release):
+#>   `mu` -> `setpoint`
+#>   `alpha` -> `intercept`
+#>   `beta` -> `effects`
+#>   `nu` -> `obs_intercept`
+#>   `psi` -> `noise`
+#>   `theta` -> `error`
+#> Warning: Deprecated arguments (fitVARMxID 1.1.0; removed in the next release):
+#>   `mu` -> `setpoint`
+#>   `alpha` -> `intercept`
+#>   `beta` -> `effects`
+#>   `nu` -> `obs_intercept`
+#>   `psi` -> `noise`
+#>   `theta` -> `error`
+#>   `robust` -> `se` (robust SEs dropped; "model" used)
 #> Running Model with 6 parameters
 #> 
 #> Beginning initial fit attempt

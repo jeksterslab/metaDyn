@@ -59,7 +59,7 @@
                         <h4 data-toc-skip class="author">Ivan Jacob
 Agaloos Pesigan</h4>
             
-            <h4 data-toc-skip class="date">2026-12-04</h4>
+            <h4 data-toc-skip class="date">2026-12-06</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/jeksterslab/metaDyn/blob/main/vignettes/meta-dt-var.Rmd" class="external-link"><code>vignettes/meta-dt-var.Rmd</code></a></small>
       <div class="d-none name"><code>meta-dt-var.Rmd</code></div>
@@ -351,11 +351,17 @@ individual
 <span><span class="co">#&gt; Convergence:</span></span>
 <span><span class="co">#&gt; 100.0%</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Means of the estimated paramaters per individual.</span></span>
-<span><span class="co">#&gt;   mu[1,1]   mu[2,1] beta[1,1] beta[2,1] beta[1,2] beta[2,2]  psi[1,1]  psi[2,1] </span></span>
-<span><span class="co">#&gt;    2.9733    2.1842    0.2711   -0.0659   -0.0543    0.2394    1.2932    0.5612 </span></span>
-<span><span class="co">#&gt;  psi[2,2] </span></span>
-<span><span class="co">#&gt;    1.5390</span></span></code></pre></div>
+<span><span class="co">#&gt; Means of the estimated parameters over the ids.</span></span>
+<span><span class="co">#&gt;     block parameter to from     est</span></span>
+<span><span class="co">#&gt;  setpoint   mu[1,1] y1 &lt;NA&gt;  2.9733</span></span>
+<span><span class="co">#&gt;  setpoint   mu[2,1] y2 &lt;NA&gt;  2.1842</span></span>
+<span><span class="co">#&gt;   effects beta[1,1] y1   y1  0.2711</span></span>
+<span><span class="co">#&gt;   effects beta[2,1] y2   y1 -0.0659</span></span>
+<span><span class="co">#&gt;   effects beta[1,2] y1   y2 -0.0543</span></span>
+<span><span class="co">#&gt;   effects beta[2,2] y2   y2  0.2394</span></span>
+<span><span class="co">#&gt;     noise  psi[1,1] y1   y1  1.2932</span></span>
+<span><span class="co">#&gt;     noise  psi[2,1] y2   y1  0.5612</span></span>
+<span><span class="co">#&gt;     noise  psi[2,2] y2   y2  1.5390</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="stage-2-random-effects-meta-analysis-of-person-specific-set-points-and-dynamics">Stage 2: Random-Effects Meta-Analysis of Person-Specific Set Points

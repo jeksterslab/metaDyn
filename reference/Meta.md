@@ -551,6 +551,20 @@ if (requireNamespace("simStateSpace")) {
   extract(stage2, what = "alpha")
 }
 #> Loading required namespace: simStateSpace
+#> Warning: Deprecated arguments (fitVARMxID 1.1.0; removed in the next release):
+#>   `mu` -> `setpoint`
+#>   `beta` -> `effects`
+#>   `alpha` -> `intercept`
+#>   `nu` -> `obs_intercept`
+#>   `psi` -> `noise`
+#>   `theta` -> `error`
+#> Warning: Deprecated arguments (fitVARMxID 1.1.0; removed in the next release):
+#>   `mu` -> `setpoint`
+#>   `beta` -> `effects`
+#>   `alpha` -> `intercept`
+#>   `nu` -> `obs_intercept`
+#>   `psi` -> `noise`
+#>   `theta` -> `error`
 #> Running Model with 6 parameters
 #> 
 #> Beginning initial fit attempt

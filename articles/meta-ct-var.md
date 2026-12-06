@@ -281,11 +281,17 @@ The `FitVARMxID` function fits a VAR model on each individual $`i`$.
 `#> Convergence:`\
 `#> 100.0%`\
 `#> `\
-`#> Means of the estimated paramaters per individual.`\
-`#>   mu[1,1]   mu[2,1] beta[1,1] beta[2,1] beta[1,2] beta[2,2]  psi[1,1]  psi[2,1] `\
-`#>    2.9743    2.1847   -1.3529   -0.1673   -0.1958   -1.4372    1.3052    0.5690 `\
-`#>  psi[2,2] `\
-`#>    1.5553`
+`#> Means of the estimated parameters over the ids.`\
+`#>     block parameter to from     est`\
+`#>  setpoint   mu[1,1] y1 <NA>  2.9743`\
+`#>  setpoint   mu[2,1] y2 <NA>  2.1847`\
+`#>   effects beta[1,1] y1   y1 -1.3529`\
+`#>   effects beta[2,1] y2   y1 -0.1673`\
+`#>   effects beta[1,2] y1   y2 -0.1958`\
+`#>   effects beta[2,2] y2   y2 -1.4372`\
+`#>     noise  psi[1,1] y1   y1  1.3052`\
+`#>     noise  psi[2,1] y2   y1  0.5690`\
+`#>     noise  psi[2,2] y2   y2  1.5553`
 
 ## Stage 2: Random-Effects Meta-Analysis of Person-Specific Set Points and Dynamics
 
