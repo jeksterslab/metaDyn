@@ -616,16 +616,16 @@ if (requireNamespace("simStateSpace")) {
 #> Beginning initial fit attempt
 #> Running Model with 6 parameters
 #> 
-#>  Lowest minimum so far:  -93.1846467730568
+#>  Lowest minimum so far:  -93.184714302827
 #> 
 #> Solution found
 #> 
 
 
 #> 
-#>  Solution found!  Final fit=-93.184647 (started at -91.256094)  (1 attempt(s): 1 valid, 0 errors)
+#>  Solution found!  Final fit=-93.184714 (started at -91.256188)  (1 attempt(s): 1 valid, 0 errors)
 #>  Start values from best fit:
-#> -0.00428453127341606,-0.00406772269541612,0.386598527727372,-0.085179100658033,-0.023434938447897,0.444139157781534
+#> -0.00428453072715694,-0.00406772123743112,0.386599169203498,-0.0851779513880658,-0.0234358146831937,0.444136910922497
 #> Call:
 #> MetaVARMx(object = stage1, random = FALSE, effects = TRUE, set_point = TRUE, 
 #>     int_meas = FALSE, int_dyn = FALSE, cov_meas = FALSE, cov_dyn = FALSE)
@@ -643,15 +643,15 @@ if (requireNamespace("simStateSpace")) {
 #> alpha[1,1] -0.0043 0.0020 -2.1571 0.0310 -0.0082 -0.0004
 #> alpha[2,1] -0.0041 0.0025 -1.6581 0.0973 -0.0089  0.0007
 #> alpha[3,1]  0.3866 0.0404  9.5727 0.0000  0.3074  0.4658
-#> alpha[4,1] -0.0852 0.0426 -2.0016 0.0453 -0.1686 -0.0018
-#> alpha[5,1] -0.0234 0.0366 -0.6403 0.5219 -0.0952  0.0483
+#> alpha[4,1] -0.0852 0.0426 -2.0015 0.0453 -0.1686 -0.0018
+#> alpha[5,1] -0.0234 0.0366 -0.6404 0.5219 -0.0952  0.0483
 #> alpha[6,1]  0.4441 0.0389 11.4250 0.0000  0.3679  0.5203
 #>           alpha
 #> y1 -0.004284531
-#> y2 -0.004067723
-#> y3  0.386598528
-#> y4 -0.085179101
-#> y5 -0.023434938
-#> y6  0.444139158
+#> y2 -0.004067721
+#> y3  0.386599169
+#> y4 -0.085177951
+#> y5 -0.023435815
+#> y6  0.444136911
 # }
 ```

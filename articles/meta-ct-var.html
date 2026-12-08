@@ -23,7 +23,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">metaDyn</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.5</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">1.0.6</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -59,7 +59,7 @@
                         <h4 data-toc-skip class="author">Ivan Jacob
 Agaloos Pesigan</h4>
             
-            <h4 data-toc-skip class="date">2026-12-06</h4>
+            <h4 data-toc-skip class="date">2026-11-27</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/jeksterslab/metaDyn/blob/main/vignettes/meta-ct-var.Rmd" class="external-link"><code>vignettes/meta-ct-var.Rmd</code></a></small>
       <div class="d-none name"><code>meta-ct-var.Rmd</code></div>
@@ -357,19 +357,16 @@ individual
 <span><span class="co">#&gt;     time = "time", ct = TRUE, center = TRUE, ncores = parallel::detectCores())</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Convergence:</span></span>
-<span><span class="co">#&gt; 100.0%</span></span>
+<span><span class="co">#&gt; 29.0%</span></span>
 <span><span class="co">#&gt; </span></span>
-<span><span class="co">#&gt; Means of the estimated parameters over the ids.</span></span>
-<span><span class="co">#&gt;     block parameter to from     est</span></span>
-<span><span class="co">#&gt;  setpoint   mu[1,1] y1 &lt;NA&gt;  2.9743</span></span>
-<span><span class="co">#&gt;  setpoint   mu[2,1] y2 &lt;NA&gt;  2.1847</span></span>
-<span><span class="co">#&gt;   effects beta[1,1] y1   y1 -1.3529</span></span>
-<span><span class="co">#&gt;   effects beta[2,1] y2   y1 -0.1673</span></span>
-<span><span class="co">#&gt;   effects beta[1,2] y1   y2 -0.1958</span></span>
-<span><span class="co">#&gt;   effects beta[2,2] y2   y2 -1.4372</span></span>
-<span><span class="co">#&gt;     noise  psi[1,1] y1   y1  1.3052</span></span>
-<span><span class="co">#&gt;     noise  psi[2,1] y2   y1  0.5690</span></span>
-<span><span class="co">#&gt;     noise  psi[2,2] y2   y2  1.5553</span></span></code></pre></div>
+<span><span class="co">#&gt; Cases with the following IDs did not converge:</span></span>
+<span><span class="co">#&gt; 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 24 25 26 27 28 30 31 35 39 41 43 45 46 52 53 57 58 59 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 88 89 90 91 92 94 95 99</span></span>
+<span><span class="co">#&gt; </span></span>
+<span><span class="co">#&gt; Means of the estimated paramaters per individual.</span></span>
+<span><span class="co">#&gt;   mu[1,1]   mu[2,1] beta[1,1] beta[2,1] beta[1,2] beta[2,2]  psi[1,1]  psi[2,1] </span></span>
+<span><span class="co">#&gt;    3.1164    2.3496   -1.3515   -0.1302   -0.1601   -1.3895    1.3006    0.5668 </span></span>
+<span><span class="co">#&gt;  psi[2,2] </span></span>
+<span><span class="co">#&gt;    1.5591</span></span></code></pre></div>
 </div>
 <div class="section level2">
 <h2 id="stage-2-random-effects-meta-analysis-of-person-specific-set-points-and-dynamics">Stage 2: Random-Effects Meta-Analysis of Person-Specific Set Points

@@ -279,19 +279,16 @@ The `FitVARMxID` function fits a VAR model on each individual $`i`$.
 `#>     time = "time", ct = TRUE, center = TRUE, ncores = parallel::detectCores())`\
 `#> `\
 `#> Convergence:`\
-`#> 100.0%`\
+`#> 29.0%`\
 `#> `\
-`#> Means of the estimated parameters over the ids.`\
-`#>     block parameter to from     est`\
-`#>  setpoint   mu[1,1] y1 <NA>  2.9743`\
-`#>  setpoint   mu[2,1] y2 <NA>  2.1847`\
-`#>   effects beta[1,1] y1   y1 -1.3529`\
-`#>   effects beta[2,1] y2   y1 -0.1673`\
-`#>   effects beta[1,2] y1   y2 -0.1958`\
-`#>   effects beta[2,2] y2   y2 -1.4372`\
-`#>     noise  psi[1,1] y1   y1  1.3052`\
-`#>     noise  psi[2,1] y2   y1  0.5690`\
-`#>     noise  psi[2,2] y2   y2  1.5553`
+`#> Cases with the following IDs did not converge:`\
+`#> 1 2 3 4 5 6 7 8 9 10 11 12 13 14 15 16 17 18 19 20 21 22 24 25 26 27 28 30 31 35 39 41 43 45 46 52 53 57 58 59 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 88 89 90 91 92 94 95 99`\
+`#> `\
+`#> Means of the estimated paramaters per individual.`\
+`#>   mu[1,1]   mu[2,1] beta[1,1] beta[2,1] beta[1,2] beta[2,2]  psi[1,1]  psi[2,1] `\
+`#>    3.1164    2.3496   -1.3515   -0.1302   -0.1601   -1.3895    1.3006    0.5668 `\
+`#>  psi[2,2] `\
+`#>    1.5591`
 
 ## Stage 2: Random-Effects Meta-Analysis of Person-Specific Set Points and Dynamics
 

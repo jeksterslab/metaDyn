@@ -30,24 +30,24 @@
 `#> [1] stats     graphics  grDevices utils     datasets  methods   base     `\
 `#> `\
 `#> other attached packages:`\
-`#> [1] metaDyn_1.0.5        fitVARMxID_1.1.0     OpenMx_2.23.1       `\
+`#> [1] metaDyn_1.0.4.9003   fitVARMxID_1.0.6     OpenMx_2.23.1       `\
 `#> [4] simStateSpace_1.2.17`\
 `#> `\
 `#> loaded via a namespace (and not attached):`\
-`#>  [1] digest_0.6.39      xfun_0.63          Matrix_1.7-6       lattice_0.23-1    `\
+`#>  [1] digest_0.6.39      xfun_0.62          Matrix_1.7-6       lattice_0.23-1    `\
 `#>  [5] glue_1.8.1         knitr_1.52         parallel_4.6.2     RcppParallel_6.2.1`\
-`#>  [9] lifecycle_1.0.5    cli_3.6.6.9000     rProject_0.0.91    vctrs_0.7.3       `\
+`#>  [9] lifecycle_1.0.5    cli_3.6.6.9000     rProject_0.0.81    vctrs_0.7.3       `\
 `#> [13] grid_4.6.2         compiler_4.6.2     tools_4.6.2        pillar_1.11.1     `\
 `#> [17] evaluate_1.0.5     Rcpp_1.1.2         otel_0.3.0         rlang_1.3.0       `\
-`#> [21] expm_1.0-1         MASS_7.3-66`
+`#> [21] MASS_7.3-66`
 
 ## Packages
 
 \
 `utils``::`[`installed.packages`](https://rdrr.io/r/utils/installed.packages.html)`(``)``[``, `[`c`](https://rdrr.io/r/base/c.html)`(``"Package"``, ``"Version"``)``]`\
 `#>                   Package             Version     `\
-`#> metaDyn           "metaDyn"           "1.0.5"     `\
-`#> rProject          "rProject"          "0.0.91"    `\
+`#> metaDyn           "metaDyn"           "1.0.4.9003"`\
+`#> rProject          "rProject"          "0.0.81"    `\
 `#> abind             "abind"             "1.4-8"     `\
 `#> Amelia            "Amelia"            "1.8.3"     `\
 `#> arm               "arm"               "1.15-4"    `\
@@ -73,7 +73,7 @@
 `#> bit               "bit"               "4.6.0"     `\
 `#> bit64             "bit64"             "4.8.6"     `\
 `#> blob              "blob"              "1.3.0"     `\
-`#> bootStateSpace    "bootStateSpace"    "1.0.4"     `\
+`#> bootStateSpace    "bootStateSpace"    "1.0.3.9000"`\
 `#> brew              "brew"              "1.0-10"    `\
 `#> brio              "brio"              "1.1.5"     `\
 `#> broom             "broom"             "1.0.13"    `\
@@ -95,19 +95,19 @@
 `#> collections       "collections"       "0.3.12"    `\
 `#> colorspace        "colorspace"        "2.1-4"     `\
 `#> commonmark        "commonmark"        "2.0.0"     `\
-`#> conflicted        "conflicted"        "1.2.1"     `\
+`#> conflicted        "conflicted"        "1.2.0"     `\
 `#> corpcor           "corpcor"           "1.6.10"    `\
-`#> covr              "covr"              "4.1.0"     `\
+`#> covr              "covr"              "4.0.0"     `\
 `#> cowplot           "cowplot"           "1.2.0"     `\
 `#> cpp11             "cpp11"             "0.5.5"     `\
 `#> crayon            "crayon"            "1.5.3"     `\
 `#> credentials       "credentials"       "2.0.3"     `\
 `#> crosstalk         "crosstalk"         "1.2.2"     `\
-`#> cTMed             "cTMed"             "1.0.11"    `\
+`#> cTMed             "cTMed"             "1.0.10"    `\
 `#> ctsem             "ctsem"             "3.11.1"    `\
 `#> curl              "curl"              "8.2.0"     `\
 `#> data.table        "data.table"        "1.18.6.1"  `\
-`#> DBI               "DBI"               "1.4.0"     `\
+`#> DBI               "DBI"               "1.3.0"     `\
 `#> dbplyr            "dbplyr"            "2.6.0"     `\
 `#> Deriv             "Deriv"             "4.3.6"     `\
 `#> desc              "desc"              "1.4.3"     `\
@@ -143,7 +143,7 @@
 `#> fdrtool           "fdrtool"           "1.2.18"    `\
 `#> fds               "fds"               "2.0"       `\
 `#> filelock          "filelock"          "1.0.3"     `\
-`#> fitVARMxID        "fitVARMxID"        "1.1.0"     `\
+`#> fitVARMxID        "fitVARMxID"        "1.0.6"     `\
 `#> FNN               "FNN"               "1.1.4.1"   `\
 `#> fontawesome       "fontawesome"       "0.5.3"     `\
 `#> forcats           "forcats"           "1.0.1"     `\
@@ -180,8 +180,8 @@
 `#> gsubfn            "gsubfn"            "0.7"       `\
 `#> gtable            "gtable"            "0.3.6"     `\
 `#> gtools            "gtools"            "3.9.5"     `\
-`#> hardhat           "hardhat"           "1.4.4"     `\
-`#> haven             "haven"             "2.6.0"     `\
+`#> hardhat           "hardhat"           "1.4.3"     `\
+`#> haven             "haven"             "2.5.5"     `\
 `#> hdrcde            "hdrcde"            "3.5.0"     `\
 `#> here              "here"              "1.0.2"     `\
 `#> highr             "highr"             "0.12"      `\
@@ -203,6 +203,7 @@
 `#> ipred             "ipred"             "0.9-16"    `\
 `#> isoband           "isoband"           "0.3.0"     `\
 `#> iterators         "iterators"         "1.0.14"    `\
+`#> jomo              "jomo"              "2.7-6"     `\
 `#> jpeg              "jpeg"              "0.1-11"    `\
 `#> jquerylib         "jquerylib"         "0.1.4"     `\
 `#> jsonlite          "jsonlite"          "2.0.0"     `\
@@ -237,13 +238,14 @@
 `#> matrixStats       "matrixStats"       "1.5.0"     `\
 `#> mclust            "mclust"            "6.1.4"     `\
 `#> memoise           "memoise"           "2.0.1"     `\
-`#> metaDyn           "metaDyn"           "1.0.4.9002"`\
+`#> metaDyn           "metaDyn"           "1.0.4"     `\
 `#> metaSEM           "metaSEM"           "2.0"       `\
-`#> mice              "mice"              "3.20.0"    `\
+`#> mice              "mice"              "3.19.0"    `\
 `#> microbenchmark    "microbenchmark"    "1.5.0"     `\
 `#> mime              "mime"              "0.13"      `\
 `#> miniUI            "miniUI"            "0.1.2"     `\
 `#> minqa             "minqa"             "1.2.8"     `\
+`#> mitml             "mitml"             "0.4-5"     `\
 `#> mixopt            "mixopt"            "0.1.3"     `\
 `#> mize              "mize"              "0.3.0"     `\
 `#> mlVAR             "mlVAR"             "0.7.3"     `\
@@ -259,11 +261,13 @@
 `#> nycflights13      "nycflights13"      "1.0.2"     `\
 `#> OpenMx            "OpenMx"            "2.23.1"    `\
 `#> openssl           "openssl"           "2.6.0"     `\
+`#> ordinal           "ordinal"           "2026.7-26" `\
 `#> otel              "otel"              "0.3.0"     `\
 `#> pak               "pak"               "0.11.2"    `\
+`#> pan               "pan"               "2.0"       `\
 `#> pander            "pander"            "0.6.6"     `\
 `#> parallelly        "parallelly"        "1.50.0"    `\
-`#> parsnip           "parsnip"           "1.7.0"     `\
+`#> parsnip           "parsnip"           "1.6.1"     `\
 `#> patchwork         "patchwork"         "1.3.2"     `\
 `#> pbapply           "pbapply"           "1.7-5"     `\
 `#> pbivnorm          "pbivnorm"          "0.6.0"     `\
@@ -277,7 +281,7 @@
 `#> pkgload           "pkgload"           "1.5.3"     `\
 `#> plyr              "plyr"              "1.8.9"     `\
 `#> png               "png"               "0.1-9"     `\
-`#> posterior         "posterior"         "1.8.1"     `\
+`#> posterior         "posterior"         "1.8.0"     `\
 `#> pracma            "pracma"            "2.4.6"     `\
 `#> praise            "praise"            "1.0.0"     `\
 `#> prettyunits       "prettyunits"       "1.2.0"     `\
@@ -303,7 +307,8 @@
 `#> R.methodsS3       "R.methodsS3"       "1.8.2"     `\
 `#> R.oo              "R.oo"              "1.27.1"    `\
 `#> R.utils           "R.utils"           "2.13.0"    `\
-`#> R2jags            "R2jags"            "0.9-0"     `\
+`#> R2jags            "R2jags"            "0.8-9"     `\
+`#> R2WinBUGS         "R2WinBUGS"         "2.1-24"    `\
 `#> R6                "R6"                "2.6.1"     `\
 `#> ragg              "ragg"              "1.5.2"     `\
 `#> rainbow           "rainbow"           "3.8"       `\
@@ -334,17 +339,17 @@
 `#> rhdf5filters      "rhdf5filters"      "1.26.0"    `\
 `#> Rhdf5lib          "Rhdf5lib"          "2.2.0"     `\
 `#> rhub              "rhub"              "2.0.1"     `\
-`#> rjags             "rjags"             "5-6"       `\
+`#> rjags             "rjags"             "5-5"       `\
 `#> rlang             "rlang"             "1.3.0"     `\
-`#> RMariaDB          "RMariaDB"          "1.4.0"     `\
+`#> RMariaDB          "RMariaDB"          "1.3.5"     `\
 `#> rmarkdown         "rmarkdown"         "2.32"      `\
-`#> roxygen2          "roxygen2"          "8.1.2.9000"`\
+`#> roxygen2          "roxygen2"          "8.1.1.9000"`\
 `#> rpf               "rpf"               "1.0.15"    `\
 `#> RPostgres         "RPostgres"         "1.4.10"    `\
-`#> rProject          "rProject"          "0.0.91"    `\
+`#> rProject          "rProject"          "0.0.81"    `\
 `#> rprojroot         "rprojroot"         "2.1.1"     `\
 `#> rsample           "rsample"           "1.3.2"     `\
-`#> RSQLite           "RSQLite"           "3.54.1"    `\
+`#> RSQLite           "RSQLite"           "3.53.3"    `\
 `#> rstan             "rstan"             "2.32.7"    `\
 `#> rstantools        "rstantools"        "2.7.1"     `\
 `#> rstudioapi        "rstudioapi"        "0.19.0"    `\
@@ -354,7 +359,7 @@
 `#> sandwich          "sandwich"          "3.1-3"     `\
 `#> sass              "sass"              "0.5.0"     `\
 `#> scales            "scales"            "1.4.0"     `\
-`#> selectr           "selectr"           "0.8-1"     `\
+`#> selectr           "selectr"           "0.8-0"     `\
 `#> semlbci           "semlbci"           "0.12.1"    `\
 `#> semmcci           "semmcci"           "1.1.7"     `\
 `#> semPlot           "semPlot"           "1.2.0"     `\
@@ -376,7 +381,7 @@
 `#> styler            "styler"            "1.11.0"    `\
 `#> symSEM            "symSEM"            "0.4"       `\
 `#> sys               "sys"               "3.4.3"     `\
-`#> systemfonts       "systemfonts"       "1.3.5"     `\
+`#> systemfonts       "systemfonts"       "1.3.4"     `\
 `#> tailor            "tailor"            "0.1.0"     `\
 `#> tensorA           "tensorA"           "0.36.2.1"  `\
 `#> testthat          "testthat"          "3.3.2"     `\
@@ -392,6 +397,7 @@
 `#> tinytex           "tinytex"           "0.62.1"    `\
 `#> tune              "tune"              "2.1.0"     `\
 `#> tzdb              "tzdb"              "0.5.0"     `\
+`#> ucminf            "ucminf"            "1.2.3"     `\
 `#> unigd             "unigd"             "0.2.0"     `\
 `#> urca              "urca"              "1.3-4"     `\
 `#> urlchecker        "urlchecker"        "2.0.0"     `\
@@ -405,13 +411,13 @@
 `#> vroom             "vroom"             "1.7.1"     `\
 `#> waldo             "waldo"             "0.6.2"     `\
 `#> warp              "warp"              "0.2.3"     `\
-`#> watcher           "watcher"           "0.2.3"     `\
+`#> watcher           "watcher"           "0.2.2"     `\
 `#> whisker           "whisker"           "0.4.1"     `\
 `#> whoami            "whoami"            "1.3.0"     `\
 `#> withr             "withr"             "3.0.3"     `\
 `#> workflows         "workflows"         "1.3.0"     `\
 `#> workflowsets      "workflowsets"      "1.1.1"     `\
-`#> xfun              "xfun"              "0.63"      `\
+`#> xfun              "xfun"              "0.62"      `\
 `#> xml2              "xml2"              "1.6.0"     `\
 `#> xmlparsedata      "xmlparsedata"      "1.0.5"     `\
 `#> xopen             "xopen"             "1.0.1"     `\
@@ -452,56 +458,57 @@
 
 ## CPU
 
-    #> Architecture:                            x86_64
-    #> CPU op-mode(s):                          32-bit, 64-bit
-    #> Address sizes:                           48 bits physical, 48 bits virtual
-    #> Byte Order:                              Little Endian
-    #> CPU(s):                                  32
-    #> On-line CPU(s) list:                     0-31
-    #> Vendor ID:                               AuthenticAMD
-    #> Model name:                              AMD Ryzen 9 9955HX 16-Core Processor
-    #> CPU family:                              26
-    #> Model:                                   68
-    #> Thread(s) per core:                      2
-    #> Core(s) per socket:                      16
-    #> Socket(s):                               1
-    #> Stepping:                                0
-    #> Frequency boost:                         enabled
-    #> CPU(s) scaling MHz:                      80%
-    #> CPU max MHz:                             5060.9761
-    #> CPU min MHz:                             1219.5129
-    #> BogoMIPS:                                4990.76
-    #> Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ht syscall nx mmxext fxsr_opt pdpe1gb rdtscp lm constant_tsc rep_good amd_lbr_v2 nopl xtopology nonstop_tsc cpuid extd_apicid aperfmperf rapl pni pclmulqdq monitor ssse3 fma cx16 sse4_1 sse4_2 movbe popcnt aes xsave avx f16c rdrand lahf_lm cmp_legacy svm extapic cr8_legacy abm sse4a misalignsse 3dnowprefetch osvw ibs skinit wdt tce topoext perfctr_core perfctr_nb bpext perfctr_llc mwaitx cpuid_fault cpb cat_l3 cdp_l3 hw_pstate ssbd mba perfmon_v2 ibrs ibpb stibp ibrs_enhanced vmmcall fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local user_shstk avx_vnni avx512_bf16 clzero irperf xsaveerptr rdpru wbnoinvd cppc arat npt lbrv svm_lock nrip_save tsc_scale vmcb_clean flushbyasid decodeassists pausefilter pfthreshold v_vmsave_vmload vgif x2avic v_spec_ctrl vnmi avx512vbmi umip pku ospke avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg avx512_vpopcntdq rdpid bus_lock_detect movdiri movdir64b overflow_recov succor smca fsrm avx512_vp2intersect flush_l1d amd_lbr_pmc_freeze
-    #> Virtualization:                          AMD-V
-    #> L1d cache:                               768 KiB (16 instances)
-    #> L1i cache:                               512 KiB (16 instances)
-    #> L2 cache:                                16 MiB (16 instances)
-    #> L3 cache:                                64 MiB (2 instances)
-    #> NUMA node(s):                            1
-    #> NUMA node0 CPU(s):                       0-31
-    #> Vulnerability Gather data sampling:      Not affected
-    #> Vulnerability Ghostwrite:                Not affected
-    #> Vulnerability Indirect target selection: Not affected
-    #> Vulnerability Itlb multihit:             Not affected
-    #> Vulnerability L1tf:                      Not affected
-    #> Vulnerability Mds:                       Not affected
-    #> Vulnerability Meltdown:                  Not affected
-    #> Vulnerability Mmio stale data:           Not affected
-    #> Vulnerability Old microcode:             Not affected
-    #> Vulnerability Reg file data sampling:    Not affected
-    #> Vulnerability Retbleed:                  Not affected
-    #> Vulnerability Spec rstack overflow:      Mitigation; IBPB on VMEXIT only
-    #> Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
-    #> Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
-    #> Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; STIBP always-on; PBRSB-eIBRS Not affected; BHI Not affected
-    #> Vulnerability Srbds:                     Not affected
-    #> Vulnerability Tsa:                       Not affected
-    #> Vulnerability Tsx async abort:           Not affected
-    #> Vulnerability Vmscape:                   Mitigation; IBPB on VMEXIT
+    #> Architecture:                         x86_64
+    #> CPU op-mode(s):                       32-bit, 64-bit
+    #> Address sizes:                        46 bits physical, 57 bits virtual
+    #> Byte Order:                           Little Endian
+    #> CPU(s):                               64
+    #> On-line CPU(s) list:                  0-63
+    #> Vendor ID:                            GenuineIntel
+    #> Model name:                           Intel(R) Xeon(R) Gold 6430
+    #> CPU family:                           6
+    #> Model:                                143
+    #> Thread(s) per core:                   1
+    #> Core(s) per socket:                   32
+    #> Socket(s):                            2
+    #> Stepping:                             8
+    #> CPU(s) scaling MHz:                   85%
+    #> CPU max MHz:                          3400.0000
+    #> CPU min MHz:                          800.0000
+    #> BogoMIPS:                             4200.00
+    #> Flags:                                fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush dts acpi mmx fxsr sse sse2 ss ht tm pbe syscall nx pdpe1gb rdtscp lm constant_tsc art arch_perfmon pebs bts rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq dtes64 monitor ds_cpl smx est tm2 ssse3 sdbg fma cx16 xtpr pdcm pcid dca sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand lahf_lm abm 3dnowprefetch cpuid_fault epb cat_l3 cat_l2 cdp_l3 invpcid_single cdp_l2 ssbd mba ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid cqm rdt_a avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb intel_pt avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves cqm_llc cqm_occup_llc cqm_mbm_total cqm_mbm_local split_lock_detect avx_vnni avx512_bf16 wbnoinvd dtherm ida arat pln pts avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq la57 rdpid bus_lock_detect cldemote movdiri movdir64b enqcmd fsrm md_clear serialize tsxldtrk pconfig arch_lbr amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities
+    #> L1d cache:                            3 MiB (64 instances)
+    #> L1i cache:                            2 MiB (64 instances)
+    #> L2 cache:                             128 MiB (64 instances)
+    #> L3 cache:                             120 MiB (2 instances)
+    #> NUMA node(s):                         8
+    #> NUMA node0 CPU(s):                    0-7
+    #> NUMA node1 CPU(s):                    8-15
+    #> NUMA node2 CPU(s):                    16-23
+    #> NUMA node3 CPU(s):                    24-31
+    #> NUMA node4 CPU(s):                    32-39
+    #> NUMA node5 CPU(s):                    40-47
+    #> NUMA node6 CPU(s):                    48-55
+    #> NUMA node7 CPU(s):                    56-63
+    #> Vulnerability Gather data sampling:   Not affected
+    #> Vulnerability Itlb multihit:          Not affected
+    #> Vulnerability L1tf:                   Not affected
+    #> Vulnerability Mds:                    Not affected
+    #> Vulnerability Meltdown:               Not affected
+    #> Vulnerability Mmio stale data:        Not affected
+    #> Vulnerability Reg file data sampling: Not affected
+    #> Vulnerability Retbleed:               Not affected
+    #> Vulnerability Spec rstack overflow:   Not affected
+    #> Vulnerability Spec store bypass:      Mitigation; Speculative Store Bypass disabled via prctl
+    #> Vulnerability Spectre v1:             Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+    #> Vulnerability Spectre v2:             Mitigation; Enhanced / Automatic IBRS; IBPB conditional; RSB filling; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S
+    #> Vulnerability Srbds:                  Not affected
+    #> Vulnerability Tsx async abort:        Not affected
+    #> Vulnerability Vmscape:                Mitigation; IBPB before exit to userspace
 
 ## Memory
 
     #>                total        used        free      shared  buff/cache   available
-    #> Mem:            44Gi        12Gi       7.1Gi        13Mi        25Gi        32Gi
-    #> Swap:           22Gi          0B        22Gi
-    #> Total:          66Gi        12Gi        29Gi
+    #> Mem:           251Gi        36Gi        18Gi       5.4Gi       203Gi       215Gi
+    #> Swap:             0B          0B          0B
+    #> Total:         251Gi        36Gi        18Gi
