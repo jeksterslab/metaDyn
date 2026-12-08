@@ -175,6 +175,10 @@ lapply(
     current
   },
   text = "test-external-metaDyn-reference",
-  folder = file.path(".setup", "tests-external", "reference"),
+  folder = rprojroot::is_rstudio_project$find_file(
+    ".setup",
+    "tests-external",
+    "reference"
+  ),
   tol = 1e-06
 )

@@ -1,3 +1,15 @@
+# metaDyn 1.0.6
+
+## Patch
+
+* `Remotes` no longer pins fitVARMxID to v1.0.8
+  (the pin conflicted with installations of fitVARMxID 1.1.0).
+  With fitVARMxID 1.1.0, `MetaVARMx()` gives deprecation warnings
+  for the old argument names, with the same results,
+  and `robust_v = TRUE` uses the model-based
+  sampling covariance matrices, with a warning.
+  `robust` is not affected.
+
 # metaDyn 1.0.5
 
 ## Patch
